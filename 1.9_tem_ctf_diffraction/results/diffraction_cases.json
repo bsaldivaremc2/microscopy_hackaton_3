@@ -1,0 +1,290 @@
+[
+ {
+  "case": "diff-000",
+  "L": "1500",
+  "dose": "50",
+  "cnn": "si",
+  "p": 0.972,
+  "rule": "si",
+  "rule_a_measured": 5.445
+ },
+ {
+  "case": "diff-001",
+  "L": "600",
+  "dose": "50",
+  "cnn": "au",
+  "p": 0.965,
+  "rule": "au",
+  "rule_a_measured": 4.0784
+ },
+ {
+  "case": "diff-002",
+  "L": "600",
+  "dose": "50",
+  "cnn": "si",
+  "p": 0.97,
+  "rule": "si",
+  "rule_a_measured": 5.4333
+ },
+ {
+  "case": "diff-003",
+  "L": "1500",
+  "dose": "50",
+  "cnn": "sto",
+  "p": 0.972,
+  "rule": "sto",
+  "rule_a_measured": 3.9056
+ },
+ {
+  "case": "diff-004",
+  "L": "600",
+  "dose": "50",
+  "cnn": "au",
+  "p": 0.972,
+  "rule": "au",
+  "rule_a_measured": 4.0777
+ },
+ {
+  "case": "diff-005",
+  "L": "2000",
+  "dose": "50",
+  "cnn": "sto",
+  "p": 0.972,
+  "rule": "sto",
+  "rule_a_measured": 3.7931
+ },
+ {
+  "case": "diff-006",
+  "L": "600",
+  "dose": "50",
+  "cnn": "sto",
+  "p": 0.969,
+  "rule": "sto",
+  "rule_a_measured": 3.9084
+ },
+ {
+  "case": "diff-007",
+  "L": "1500",
+  "dose": "50",
+  "cnn": "sto",
+  "p": 0.977,
+  "rule": "sto",
+  "rule_a_measured": 3.9079
+ },
+ {
+  "case": "diff-008",
+  "L": "800",
+  "dose": "200",
+  "cnn": "si",
+  "p": 0.971,
+  "rule": "si",
+  "rule_a_measured": 5.4317
+ },
+ {
+  "case": "diff-009",
+  "L": "1500",
+  "dose": "200",
+  "cnn": "au",
+  "p": 0.965,
+  "rule": "au",
+  "rule_a_measured": 4.078
+ },
+ {
+  "case": "diff-010",
+  "L": "1000",
+  "dose": "200",
+  "cnn": "sto",
+  "p": 0.974,
+  "rule": "sto",
+  "rule_a_measured": 3.9049
+ },
+ {
+  "case": "diff-011",
+  "L": "600",
+  "dose": "200",
+  "cnn": "au",
+  "p": 0.965,
+  "rule": "au",
+  "rule_a_measured": 4.0779
+ },
+ {
+  "case": "diff-012",
+  "L": "600",
+  "dose": "200",
+  "cnn": "sto",
+  "p": 0.961,
+  "rule": "sto",
+  "rule_a_measured": 3.9085
+ },
+ {
+  "case": "diff-013",
+  "L": "1500",
+  "dose": "200",
+  "cnn": "si",
+  "p": 0.962,
+  "rule": "si",
+  "rule_a_measured": 5.4396
+ },
+ {
+  "case": "diff-014",
+  "L": "800",
+  "dose": "200",
+  "cnn": "si",
+  "p": 0.964,
+  "rule": "si",
+  "rule_a_measured": 5.432
+ },
+ {
+  "case": "diff-015",
+  "L": "2000",
+  "dose": "200",
+  "cnn": "au",
+  "p": 0.971,
+  "rule": "au",
+  "rule_a_measured": 4.078
+ },
+ {
+  "case": "diff-016",
+  "L": "2000",
+  "dose": "1000",
+  "cnn": "au",
+  "p": 0.966,
+  "rule": "au",
+  "rule_a_measured": 4.078
+ },
+ {
+  "case": "diff-017",
+  "L": "800",
+  "dose": "1000",
+  "cnn": "au",
+  "p": 0.97,
+  "rule": "au",
+  "rule_a_measured": 4.0786
+ },
+ {
+  "case": "diff-018",
+  "L": "600",
+  "dose": "1000",
+  "cnn": "si",
+  "p": 0.966,
+  "rule": "si",
+  "rule_a_measured": 5.4288
+ },
+ {
+  "case": "diff-019",
+  "L": "600",
+  "dose": "1000",
+  "cnn": "sto",
+  "p": 0.965,
+  "rule": "sto",
+  "rule_a_measured": 3.9092
+ },
+ {
+  "case": "diff-020",
+  "L": "600",
+  "dose": "1000",
+  "cnn": "si",
+  "p": 0.967,
+  "rule": "si",
+  "rule_a_measured": 5.4286
+ },
+ {
+  "case": "diff-021",
+  "L": "2000",
+  "dose": "1000",
+  "cnn": "sto",
+  "p": 0.964,
+  "rule": "sto",
+  "rule_a_measured": 3.9835
+ },
+ {
+  "case": "diff-022",
+  "L": "1000",
+  "dose": "1000",
+  "cnn": "au",
+  "p": 0.973,
+  "rule": "au",
+  "rule_a_measured": 4.0781
+ },
+ {
+  "case": "diff-023",
+  "L": "1500",
+  "dose": "1000",
+  "cnn": "si",
+  "p": 0.968,
+  "rule": "si",
+  "rule_a_measured": 5.4382
+ },
+ {
+  "case": "diff-024",
+  "L": "600",
+  "dose": "noise-free",
+  "cnn": "au",
+  "p": 0.959,
+  "rule": "au",
+  "rule_a_measured": 4.0773
+ },
+ {
+  "case": "diff-025",
+  "L": "2000",
+  "dose": "noise-free",
+  "cnn": "si",
+  "p": 0.96,
+  "rule": "au",
+  "rule_a_measured": 4.078
+ },
+ {
+  "case": "diff-026",
+  "L": "600",
+  "dose": "noise-free",
+  "cnn": "sto",
+  "p": 0.787,
+  "rule": "sto",
+  "rule_a_measured": 3.9081
+ },
+ {
+  "case": "diff-027",
+  "L": "800",
+  "dose": "noise-free",
+  "cnn": "si",
+  "p": 0.916,
+  "rule": "si",
+  "rule_a_measured": 5.43
+ },
+ {
+  "case": "diff-028",
+  "L": "600",
+  "dose": "noise-free",
+  "cnn": "au",
+  "p": 0.959,
+  "rule": "au",
+  "rule_a_measured": 4.0773
+ },
+ {
+  "case": "diff-029",
+  "L": "600",
+  "dose": "noise-free",
+  "cnn": "sto",
+  "p": 0.787,
+  "rule": "sto",
+  "rule_a_measured": 3.9081
+ },
+ {
+  "case": "diff-030",
+  "L": "1500",
+  "dose": "noise-free",
+  "cnn": "sto",
+  "p": 0.884,
+  "rule": "sto",
+  "rule_a_measured": 3.9166
+ },
+ {
+  "case": "diff-031",
+  "L": "800",
+  "dose": "noise-free",
+  "cnn": "sto",
+  "p": 0.857,
+  "rule": "sto",
+  "rule_a_measured": 3.9072
+ }
+]

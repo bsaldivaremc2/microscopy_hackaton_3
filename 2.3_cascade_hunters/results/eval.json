@@ -1,0 +1,49 @@
+{
+ "heldout_3000": {
+  "easy": {
+   "near": 1.0,
+   "exact": 1.0,
+   "n": 1000
+  },
+  "medium": {
+   "near": 1.0,
+   "exact": 1.0,
+   "n": 1000
+  },
+  "hard": {
+   "near": 1.0,
+   "exact": 1.0,
+   "n": 1000
+  }
+ },
+ "dev": {
+  "medium": {
+   "n": 20,
+   "missing": 0,
+   "exact": 1.0,
+   "near": 1.0,
+   "mean_dtheta": 0.0,
+   "mean_deps": 0.0,
+   "coverage_2sigma": 1.0
+  },
+  "easy": {
+   "n": 20,
+   "missing": 0,
+   "exact": 1.0,
+   "near": 1.0,
+   "mean_dtheta": 0.0,
+   "mean_deps": 0.0,
+   "coverage_2sigma": 1.0
+  },
+  "hard": {
+   "n": 20,
+   "missing": 0,
+   "exact": 1.0,
+   "near": 1.0,
+   "mean_dtheta": 0.0,
+   "mean_deps": 0.0,
+   "coverage_2sigma": 1.0
+  },
+  "overall": 1.0
+ }
+}

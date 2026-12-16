@@ -1,0 +1,74 @@
+{
+ "n_cells_gt": 57,
+ "n_cells_pred": 31,
+ "rejected_non_cell_shaped": {
+  "gt": 0,
+  "pred": 38
+ },
+ "matched": 24,
+ "om_iou_mean": 0.9707160412049212,
+ "gt_vs_pred_measurements": {
+  "om_breaks": {
+   "gt_mean": 0.5,
+   "pred_mean": 0.4583333333333333,
+   "mae": 0.375,
+   "pearson": 0.6145024332076466
+  },
+  "om_missing_px": {
+   "gt_mean": 13.041666666666666,
+   "pred_mean": 7.916666666666667,
+   "mae": 11.041666666666666,
+   "pearson": 0.592437957894531
+  },
+  "om_continuity": {
+   "gt_mean": 0.9848394708443875,
+   "pred_mean": 0.9917598961664806,
+   "mae": 0.01242608613031087,
+   "pearson": 0.6452604719560737
+  },
+  "sep_median_px": {
+   "gt_mean": 5.60927068690459,
+   "pred_mean": 4.920931080977122,
+   "mae": 0.8708979437748591,
+   "pearson": 0.8150761367295734
+  },
+  "curv_mean": {
+   "gt_mean": 0.012440234825946703,
+   "pred_mean": 0.01580729407737727,
+   "mae": 0.0035848799399381417,
+   "pearson": 0.694797316090849
+  },
+  "om_z": {
+   "gt_mean": 10.110591826602288,
+   "pred_mean": 10.712562717410313,
+   "mae": 1.4112530324698416,
+   "pearson": 0.9026670167400116
+  },
+  "length_px": {
+   "gt_mean": 271.88820475001444,
+   "pred_mean": 270.4143776013411,
+   "mae": 4.02260305337428,
+   "pearson": 0.9977429400575929
+  }
+ },
+ "reliable_cells": 12,
+ "om_breaks_per_cell": 1.0,
+ "om_missing_frac_mean": 0.032734786421617534,
+ "cells_with_om_break": 0.75,
+ "om_break_density_per_1000px": {
+  "polar": 1.0561892691170258,
+  "lateral": 1.200892091267799
+ },
+ "im_detectable_frac": 0.0,
+ "im_paired_frac": 1.0,
+ "gt_reference": {
+  "reliable": 18,
+  "om_breaks_per_cell": 1.8888888888888888,
+  "om_missing_frac": 0.06460442479043005
+ },
+ "coloc_breaks_total": 0.0,
+ "separation_px": {
+  "median": 6.590699672698975,
+  "cv_median": 0.10216880217194557
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "defocus -150..-100": {
+  "n": 134,
+  "score": 97.7,
+  "df_bias": -0.03,
+  "df_mae": 0.3,
+  "astig_mae": 0.2
+ },
+ "defocus -100..-50": {
+  "n": 166,
+  "score": 97.4,
+  "df_bias": 0.04,
+  "df_mae": 0.28,
+  "astig_mae": 0.22
+ },
+ "defocus -50..-30": {
+  "n": 74,
+  "score": 98.2,
+  "df_bias": 0.1,
+  "df_mae": 0.29,
+  "astig_mae": 0.22
+ },
+ "defocus -30..-20": {
+  "n": 26,
+  "score": 96.7,
+  "df_bias": 0.24,
+  "df_mae": 0.43,
+  "astig_mae": 0.3
+ },
+ "astig 0..3": {
+  "n": 29,
+  "score": 90.6,
+  "df_mae": 0.28,
+  "astig_mae": 0.15
+ },
+ "astig 3..15": {
+  "n": 139,
+  "score": 98.0,
+  "df_mae": 0.28,
+  "astig_mae": 0.2
+ },
+ "astig 15..30": {
+  "n": 133,
+  "score": 98.7,
+  "df_mae": 0.3,
+  "astig_mae": 0.18
+ },
+ "astig 30..40": {
+  "n": 99,
+  "score": 97.6,
+  "df_mae": 0.34,
+  "astig_mae": 0.3
+ },
+ "overall df bias": 0.04,
+ "worst 5 scores": [
+  58.0,
+  68.8,
+  75.9,
+  76.1,
+  76.4
+ ]
+}

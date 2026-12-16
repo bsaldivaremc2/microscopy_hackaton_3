@@ -1,0 +1,14 @@
+{
+ "baseline_dev": {
+  "all": 50.0,
+  "contested": 52.4,
+  "final": 51.2,
+  "cases": 30
+ },
+ "beam_rule_plus_sample_dev": {
+  "all": 55.6,
+  "contested": 55.6,
+  "final": 55.6,
+  "cases": 30
+ }
+}

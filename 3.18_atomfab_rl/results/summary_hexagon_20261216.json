@@ -1,0 +1,56 @@
+{
+ "policy": {
+  "complete": 0.921875,
+  "damage_free": 0.921875,
+  "accuracy": 97.13541666666667,
+  "exposure": 15.59375,
+  "actions": 8.640625,
+  "damage_events": 0.078125,
+  "infer_s": 12.218272451263601
+ },
+ "shaped_q": {
+  "complete": 0.0,
+  "damage_free": 0.0,
+  "accuracy": 57.407407407407405,
+  "exposure": 19.61904761904762,
+  "actions": 19.047619047619047,
+  "damage_events": 0.5714285714285714,
+  "infer_s": 0.0003302600040721397
+ },
+ "random": {
+  "complete": 0.0,
+  "damage_free": 0.0,
+  "accuracy": 39.322916666666664,
+  "exposure": 37.234375,
+  "actions": 18.703125,
+  "damage_events": 0.640625,
+  "infer_s": 0.0009993565226977807
+ },
+ "greedy": {
+  "complete": 0.640625,
+  "damage_free": 0.640625,
+  "accuracy": 88.28125,
+  "exposure": 12.984375,
+  "actions": 12.984375,
+  "damage_events": 0.296875,
+  "infer_s": 0.0024012211006265716
+ },
+ "dose_aware": {
+  "complete": 0.828125,
+  "damage_free": 0.828125,
+  "accuracy": 95.83333333333333,
+  "exposure": 10.421875,
+  "actions": 5.140625,
+  "damage_events": 0.171875,
+  "infer_s": 0.002149481037577061
+ },
+ "planner": {
+  "complete": 0.90625,
+  "damage_free": 0.90625,
+  "accuracy": 97.13541666666666,
+  "exposure": 11.109375,
+  "actions": 5.375,
+  "damage_events": 0.09375,
+  "infer_s": 0.002460162527313514
+ }
+}

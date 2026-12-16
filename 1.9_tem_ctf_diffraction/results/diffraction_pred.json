@@ -1,0 +1,162 @@
+[
+ {
+  "case": "diff-000",
+  "specimen": "si",
+  "a_A": 5.4383
+ },
+ {
+  "case": "diff-001",
+  "specimen": "sto",
+  "a_A": 4.0793
+ },
+ {
+  "case": "diff-002",
+  "specimen": "si",
+  "a_A": 5.4342
+ },
+ {
+  "case": "diff-003",
+  "specimen": "sto",
+  "a_A": 3.9164
+ },
+ {
+  "case": "diff-004",
+  "specimen": "au",
+  "a_A": 4.0756
+ },
+ {
+  "case": "diff-005",
+  "specimen": "sto",
+  "a_A": 3.9267
+ },
+ {
+  "case": "diff-006",
+  "specimen": "sto",
+  "a_A": 3.9086
+ },
+ {
+  "case": "diff-007",
+  "specimen": "sto",
+  "a_A": 3.9115
+ },
+ {
+  "case": "diff-008",
+  "specimen": "si",
+  "a_A": 5.4315
+ },
+ {
+  "case": "diff-009",
+  "specimen": "si",
+  "a_A": 5.7762
+ },
+ {
+  "case": "diff-010",
+  "specimen": "sto",
+  "a_A": 3.9052
+ },
+ {
+  "case": "diff-011",
+  "specimen": "sto",
+  "a_A": 4.0787
+ },
+ {
+  "case": "diff-012",
+  "specimen": "sto",
+  "a_A": 3.9089
+ },
+ {
+  "case": "diff-013",
+  "specimen": "si",
+  "a_A": 5.4392
+ },
+ {
+  "case": "diff-014",
+  "specimen": "si",
+  "a_A": 5.4325
+ },
+ {
+  "case": "diff-015",
+  "specimen": "au",
+  "a_A": 3.6704
+ },
+ {
+  "case": "diff-016",
+  "specimen": "au",
+  "a_A": 4.0782
+ },
+ {
+  "case": "diff-017",
+  "specimen": "sto",
+  "a_A": 4.07
+ },
+ {
+  "case": "diff-018",
+  "specimen": "si",
+  "a_A": 5.4284
+ },
+ {
+  "case": "diff-019",
+  "specimen": "sto",
+  "a_A": 3.9094
+ },
+ {
+  "case": "diff-020",
+  "specimen": "si",
+  "a_A": 5.4282
+ },
+ {
+  "case": "diff-021",
+  "specimen": "sto",
+  "a_A": 3.9671
+ },
+ {
+  "case": "diff-022",
+  "specimen": "sto",
+  "a_A": 4.0779
+ },
+ {
+  "case": "diff-023",
+  "specimen": "si",
+  "a_A": 5.4374
+ },
+ {
+  "case": "diff-024",
+  "specimen": "sto",
+  "a_A": 3.5226
+ },
+ {
+  "case": "diff-025",
+  "specimen": "au",
+  "a_A": 4.0782
+ },
+ {
+  "case": "diff-026",
+  "specimen": "sto",
+  "a_A": 3.9081
+ },
+ {
+  "case": "diff-027",
+  "specimen": "si",
+  "a_A": 5.43
+ },
+ {
+  "case": "diff-028",
+  "specimen": "sto",
+  "a_A": 3.5226
+ },
+ {
+  "case": "diff-029",
+  "specimen": "sto",
+  "a_A": 3.9081
+ },
+ {
+  "case": "diff-030",
+  "specimen": "sto",
+  "a_A": 3.9166
+ },
+ {
+  "case": "diff-031",
+  "specimen": "sto",
+  "a_A": 3.9073
+ }
+]

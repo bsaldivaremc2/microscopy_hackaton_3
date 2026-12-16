@@ -1,0 +1,9 @@
+work/
+__pycache__/
+*.pyc
+*.pt
+*.pth
+*.npz
+*.pkl
+*.parquet
+*.log

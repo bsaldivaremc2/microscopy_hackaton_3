@@ -1,0 +1,7 @@
+policy      complete 0.891 dmg-free 0.891 acc  95.3 exposure  7.94 actions  4.08 dmg 0.094 infer 1.78s
+shaped_q    complete 0.500 dmg-free 0.500 acc  71.9 exposure 13.03 actions  8.64 dmg 0.141 infer 0.00s
+random      complete 0.047 dmg-free 0.047 acc  33.3 exposure 19.69 actions 10.06 dmg 0.594 infer 0.00s
+greedy      complete 0.656 dmg-free 0.656 acc  85.4 exposure  6.58 actions  6.58 dmg 0.234 infer 0.00s
+dose_aware  complete 0.875 dmg-free 0.875 acc  95.3 exposure  5.14 actions  2.48 dmg 0.125 infer 0.00s
+planner     complete 0.922 dmg-free 0.922 acc  96.4 exposure  7.00 actions  3.33 dmg 0.078 infer 0.00s
+Q train 28s, total 171s

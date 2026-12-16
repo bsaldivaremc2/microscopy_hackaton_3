@@ -1,0 +1,8 @@
+synthetic smooth    refiner              epe 0.0644 strain 0.0039
+synthetic smooth    refiner+appearance   epe 0.0609 strain 0.0034
+synthetic localised refiner              epe 0.0730 strain 0.0046
+synthetic localised refiner+appearance   epe 0.0793 strain 0.0051
+real tif: refiner              diff to CPU DIC med 0.1292 p95 0.331
+real tif: refiner+appearance   diff to CPU DIC med 0.1051 p95 0.270
+real bmp: refiner              diff to CPU DIC med 2.2737 p95 9.288
+real bmp: refiner+appearance   diff to CPU DIC med 0.8494 p95 4.741

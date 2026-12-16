@@ -1,0 +1,20 @@
+{
+ "v2 physics inverse": {
+  "planned_IoU": 0.7559322033898305,
+  "executed_IoU": 0.7559322033898305,
+  "dose_rmse": 0.014184388517666095,
+  "est_time_us": 202.2,
+  "skipped": 6,
+  "clipped": 0,
+  "n_commands": 856
+ },
+ "IoU-opt 300 (ours)": {
+  "planned_IoU": 0.9966216216216216,
+  "executed_IoU": 0.9966216216216216,
+  "dose_rmse": 0.026369829908970955,
+  "est_time_us": 332.56000000000006,
+  "skipped": 5087,
+  "clipped": 0,
+  "n_commands": 1313
+ }
+}

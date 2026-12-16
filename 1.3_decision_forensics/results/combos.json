@@ -1,0 +1,262 @@
+{
+ "gpt_decision_trace_0": {
+  "pair": "+p_lap_var sum +n_visited_30",
+  "pair_train": 0.286,
+  "pair_test": 0.133,
+  "lgbm_test": 0.333,
+  "lgbm_top": [
+   [
+    "d_prev_min",
+    524.7
+   ],
+   [
+    "p_lap_var",
+    334.0
+   ],
+   [
+    "p_lf_frac",
+    324.8
+   ],
+   [
+    "p_grad_max",
+    308.3
+   ]
+  ],
+  "nearest_last_test": 0.033,
+  "nearest_any_test": 0.367
+ },
+ "gpt_decision_trace_1": {
+  "pair": "-p_std sum -p_skew",
+  "pair_train": 0.3,
+  "pair_test": 0.267,
+  "lgbm_test": 0.267,
+  "lgbm_top": [
+   [
+    "p_skew",
+    537.9
+   ],
+   [
+    "p_kurt",
+    375.8
+   ],
+   [
+    "p_hf_frac",
+    347.9
+   ],
+   [
+    "p_gy_abs",
+    337.5
+   ]
+  ],
+  "nearest_last_test": 0.067,
+  "nearest_any_test": 0.2
+ },
+ "gpt_decision_trace_2": {
+  "pair": "-p_mean prod +d_prev_min",
+  "pair_train": 0.143,
+  "pair_test": 0.1,
+  "lgbm_test": 0.1,
+  "lgbm_top": [
+   [
+    "p_edge_frac",
+    452.0
+   ],
+   [
+    "d_prev_min",
+    390.0
+   ],
+   [
+    "r_centre",
+    337.3
+   ],
+   [
+    "p_mean",
+    325.8
+   ]
+  ],
+  "nearest_last_test": 0.033,
+  "nearest_any_test": 0.033
+ },
+ "simulated_decision_trace_0": {
+  "pair": "+p_mean sum +p_med",
+  "pair_train": 0.957,
+  "pair_test": 0.9,
+  "lgbm_test": 0.867,
+  "lgbm_top": [
+   [
+    "p_mean",
+    2473.8
+   ],
+   [
+    "p_med",
+    692.5
+   ],
+   [
+    "p_frac_bright",
+    627.3
+   ],
+   [
+    "p_p10",
+    358.5
+   ]
+  ],
+  "nearest_last_test": 0.233,
+  "nearest_any_test": 0.5
+ },
+ "simulated_decision_trace_1": {
+  "pair": "-p_mean sum -p_frac_bright",
+  "pair_train": 0.986,
+  "pair_test": 0.9,
+  "lgbm_test": 0.7,
+  "lgbm_top": [
+   [
+    "p_mean",
+    4388.9
+   ],
+   [
+    "p_med",
+    79.5
+   ],
+   [
+    "p_n_localmax",
+    70.7
+   ],
+   [
+    "p_lf_frac",
+    64.2
+   ]
+  ],
+  "nearest_last_test": 0.133,
+  "nearest_any_test": 0.567
+ },
+ "simulated_decision_trace_2": {
+  "pair": "-p_std sum -p_sobel_mean",
+  "pair_train": 0.914,
+  "pair_test": 0.933,
+  "lgbm_test": 0.833,
+  "lgbm_top": [
+   [
+    "p_std",
+    2161.8
+   ],
+   [
+    "p_entropy",
+    1248.4
+   ],
+   [
+    "p_mean_abs_dev",
+    444.1
+   ],
+   [
+    "p_sobel_mean",
+    184.0
+   ]
+  ],
+  "nearest_last_test": 0.133,
+  "nearest_any_test": 0.5
+ },
+ "simulated_decision_trace_3": {
+  "pair": "-p_mn sum -p_kurt",
+  "pair_train": 0.329,
+  "pair_test": 0.333,
+  "lgbm_test": 0.367,
+  "lgbm_top": [
+   [
+    "p_hf_frac",
+    915.8
+   ],
+   [
+    "p_skew",
+    520.9
+   ],
+   [
+    "p_centre_minus_ring",
+    419.4
+   ],
+   [
+    "p_anisotropy",
+    339.9
+   ]
+  ],
+  "nearest_last_test": 0.067,
+  "nearest_any_test": 0.267
+ },
+ "simulated_decision_trace_4": {
+  "pair": "-p_grad_mean sum +p_gx_abs",
+  "pair_train": 0.829,
+  "pair_test": 0.867,
+  "lgbm_test": 0.833,
+  "lgbm_top": [
+   [
+    "p_anisotropy",
+    3171.3
+   ],
+   [
+    "p_gy_abs",
+    686.8
+   ],
+   [
+    "p_mn",
+    137.5
+   ],
+   [
+    "r_centre",
+    112.4
+   ]
+  ],
+  "nearest_last_test": 0.133,
+  "nearest_any_test": 0.467
+ },
+ "simulated_decision_trace_5": {
+  "pair": "-p_gx_abs sum -p_anisotropy",
+  "pair_train": 0.771,
+  "pair_test": 0.733,
+  "lgbm_test": 0.733,
+  "lgbm_top": [
+   [
+    "p_anisotropy",
+    3326.9
+   ],
+   [
+    "p_gx_abs",
+    435.7
+   ],
+   [
+    "p_skew",
+    320.3
+   ],
+   [
+    "p_autocorr1",
+    191.9
+   ]
+  ],
+  "nearest_last_test": 0.1,
+  "nearest_any_test": 0.467
+ },
+ "simulated_decision_trace_6": {
+  "pair": "+p_med sum -p_autocorr1",
+  "pair_train": 0.486,
+  "pair_test": 0.4,
+  "lgbm_test": 0.533,
+  "lgbm_top": [
+   [
+    "p_lf_frac",
+    2332.4
+   ],
+   [
+    "p_autocorr1",
+    428.3
+   ],
+   [
+    "p_edge_frac",
+    250.1
+   ],
+   [
+    "d_last",
+    199.9
+   ]
+  ],
+  "nearest_last_test": 0.2,
+  "nearest_any_test": 0.433
+ }
+}

@@ -1,0 +1,10 @@
+tif CPU DIC reference: 3481 points (step 16) in 3.2s, 1.00 with ZNCC>0.8
+    DIS {'diff_med': 0.1222, 'diff_p95': 0.285, 'ms': 106}
+    refiner {'diff_med': 0.1292, 'diff_p95': 0.331, 'ms': 128}
+    DIS+GPU IC-GN (s31,st8) {'diff_med': 0.0155, 'diff_p95': 0.044, 'ms': 543}
+    hybrid (fusion) {'diff_med': 0.0808, 'diff_p95': 0.223, 'ms': 657}
+bmp CPU DIC reference: 3481 points (step 16) in 1.1s, 0.96 with ZNCC>0.8
+    DIS {'diff_med': 0.5661, 'diff_p95': 1.784, 'ms': 103}
+    refiner {'diff_med': 2.2737, 'diff_p95': 9.288, 'ms': 119}
+    DIS+GPU IC-GN (s31,st8) {'diff_med': 0.1457, 'diff_p95': 0.926, 'ms': 300}
+    hybrid (fusion) {'diff_med': 0.4448, 'diff_p95': 1.698, 'ms': 659}

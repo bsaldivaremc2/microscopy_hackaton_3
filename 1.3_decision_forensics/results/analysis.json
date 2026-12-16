@@ -1,0 +1,445 @@
+{
+ "gpt_decision_trace_0": {
+  "rule": "min d_prev_min",
+  "rule_train": 0.3,
+  "rule_test": 0.367,
+  "clogit_test_top1": 0.467,
+  "clogit_test_top3": 0.6,
+  "clogit_test_nll": 2.006,
+  "uniform_nll": 2.996,
+  "top_weights": [
+   [
+    "phase1_entropy",
+    0.958
+   ],
+   [
+    "phase2_std",
+    0.86
+   ],
+   [
+    "freq_range",
+    0.835
+   ],
+   [
+    "phase1_grad",
+    -0.829
+   ],
+   [
+    "p_sobel_mean",
+    -0.825
+   ],
+   [
+    "p_grad_max",
+    0.774
+   ]
+  ]
+ },
+ "gpt_decision_trace_1": {
+  "rule": "min p_sobel_mean",
+  "rule_train": 0.214,
+  "rule_test": 0.033,
+  "clogit_test_top1": 0.233,
+  "clogit_test_top3": 0.5,
+  "clogit_test_nll": 2.422,
+  "uniform_nll": 2.996,
+  "top_weights": [
+   [
+    "p_tv",
+    -0.911
+   ],
+   [
+    "p_gy_abs",
+    -0.866
+   ],
+   [
+    "p_med",
+    0.82
+   ],
+   [
+    "phase2_range",
+    0.652
+   ],
+   [
+    "phase2_lap",
+    -0.651
+   ],
+   [
+    "phase1_entropy",
+    -0.635
+   ]
+  ]
+ },
+ "gpt_decision_trace_2": {
+  "rule": "max phase1_grad",
+  "rule_train": 0.114,
+  "rule_test": 0.033,
+  "clogit_test_top1": 0.033,
+  "clogit_test_top3": 0.2,
+  "clogit_test_nll": 3.487,
+  "uniform_nll": 2.996,
+  "top_weights": [
+   [
+    "p_michelson",
+    0.841
+   ],
+   [
+    "p_frac_bright",
+    -0.65
+   ],
+   [
+    "d_prev_min",
+    0.599
+   ],
+   [
+    "p_hf_frac",
+    0.594
+   ],
+   [
+    "phase1_entropy",
+    0.569
+   ],
+   [
+    "amp1_std",
+    0.559
+   ]
+  ]
+ },
+ "simulated_decision_trace_0": {
+  "rule": "max p_mean",
+  "rule_train": 0.986,
+  "rule_test": 1.0,
+  "clogit_test_top1": 0.833,
+  "clogit_test_top3": 1.0,
+  "clogit_test_nll": 0.444,
+  "uniform_nll": 2.996,
+  "top_weights": [
+   [
+    "p_p10",
+    0.836
+   ],
+   [
+    "amp2_mean",
+    0.805
+   ],
+   [
+    "p_mean",
+    0.805
+   ],
+   [
+    "amp1_mean",
+    0.796
+   ],
+   [
+    "p_med",
+    0.787
+   ],
+   [
+    "p_skew",
+    -0.704
+   ]
+  ]
+ },
+ "simulated_decision_trace_1": {
+  "rule": "min p_mean",
+  "rule_train": 0.986,
+  "rule_test": 1.0,
+  "clogit_test_top1": 0.833,
+  "clogit_test_top3": 0.967,
+  "clogit_test_nll": 0.518,
+  "uniform_nll": 2.996,
+  "top_weights": [
+   [
+    "p_cv",
+    0.825
+   ],
+   [
+    "p_skew",
+    0.776
+   ],
+   [
+    "amp2_entropy",
+    -0.607
+   ],
+   [
+    "p_entropy",
+    -0.607
+   ],
+   [
+    "p_med",
+    -0.559
+   ],
+   [
+    "phase1_entropy",
+    0.48
+   ]
+  ]
+ },
+ "simulated_decision_trace_2": {
+  "rule": "min p_mean_abs_dev",
+  "rule_train": 0.857,
+  "rule_test": 0.867,
+  "clogit_test_top1": 0.933,
+  "clogit_test_top3": 1.0,
+  "clogit_test_nll": 0.256,
+  "uniform_nll": 2.996,
+  "top_weights": [
+   [
+    "amp2_entropy",
+    -0.918
+   ],
+   [
+    "p_entropy",
+    -0.918
+   ],
+   [
+    "p_n_localmax",
+    0.711
+   ],
+   [
+    "p_hf_frac",
+    0.683
+   ],
+   [
+    "amp2_std",
+    -0.594
+   ],
+   [
+    "p_std",
+    -0.594
+   ]
+  ]
+ },
+ "simulated_decision_trace_3": {
+  "rule": "min p_kurt",
+  "rule_train": 0.271,
+  "rule_test": 0.267,
+  "clogit_test_top1": 0.267,
+  "clogit_test_top3": 0.767,
+  "clogit_test_nll": 2.15,
+  "uniform_nll": 2.996,
+  "top_weights": [
+   [
+    "phase2_entropy",
+    1.343
+   ],
+   [
+    "p_frac_bright",
+    -1.097
+   ],
+   [
+    "p_hf_frac",
+    -1.022
+   ],
+   [
+    "phase1_entropy",
+    0.949
+   ],
+   [
+    "p_p10",
+    0.918
+   ],
+   [
+    "p_lap_var",
+    0.83
+   ]
+  ]
+ },
+ "simulated_decision_trace_4": {
+  "rule": "max p_anisotropy",
+  "rule_train": 0.629,
+  "rule_test": 0.467,
+  "clogit_test_top1": 0.767,
+  "clogit_test_top3": 0.967,
+  "clogit_test_nll": 0.742,
+  "uniform_nll": 2.996,
+  "top_weights": [
+   [
+    "p_anisotropy",
+    1.833
+   ],
+   [
+    "p_gy_abs",
+    -1.809
+   ],
+   [
+    "p_gx_abs",
+    1.009
+   ],
+   [
+    "height_range",
+    -0.8
+   ],
+   [
+    "height_lap",
+    0.754
+   ],
+   [
+    "freq_grad",
+    -0.581
+   ]
+  ]
+ },
+ "simulated_decision_trace_5": {
+  "rule": "min p_anisotropy",
+  "rule_train": 0.671,
+  "rule_test": 0.633,
+  "clogit_test_top1": 0.767,
+  "clogit_test_top3": 0.967,
+  "clogit_test_nll": 0.735,
+  "uniform_nll": 2.996,
+  "top_weights": [
+   [
+    "p_anisotropy",
+    -2.158
+   ],
+   [
+    "p_gx_abs",
+    -1.854
+   ],
+   [
+    "p_autocorr1",
+    1.448
+   ],
+   [
+    "p_gy_abs",
+    1.339
+   ],
+   [
+    "phase2_std",
+    0.729
+   ],
+   [
+    "p_grad_max",
+    0.706
+   ]
+  ]
+ },
+ "simulated_decision_trace_6": {
+  "rule": "min p_autocorr1",
+  "rule_train": 0.486,
+  "rule_test": 0.5,
+  "clogit_test_top1": 0.4,
+  "clogit_test_top3": 0.833,
+  "clogit_test_nll": 1.682,
+  "uniform_nll": 2.996,
+  "top_weights": [
+   [
+    "p_frac_bright",
+    1.084
+   ],
+   [
+    "p_lf_frac",
+    -0.925
+   ],
+   [
+    "freq_lap",
+    0.818
+   ],
+   [
+    "amp2_lap",
+    0.773
+   ],
+   [
+    "p_lap_abs",
+    0.773
+   ],
+   [
+    "freq_std",
+    0.722
+   ]
+  ]
+ },
+ "crossGPT_gpt_decision_trace_0": {
+  "top1": 0.02,
+  "top3": 0.07,
+  "nll": 3.35,
+  "top_weights": [
+   [
+    "n_visited_30",
+    0.265
+   ],
+   [
+    "p_michelson",
+    0.261
+   ],
+   [
+    "p_lf_frac",
+    0.218
+   ],
+   [
+    "p_hf_frac",
+    0.213
+   ],
+   [
+    "p_frac_bright",
+    -0.195
+   ],
+   [
+    "p_tv",
+    -0.172
+   ]
+  ]
+ },
+ "crossGPT_gpt_decision_trace_1": {
+  "top1": 0.06,
+  "top3": 0.2,
+  "nll": 3.057,
+  "top_weights": [
+   [
+    "amp1_grad",
+    0.307
+   ],
+   [
+    "d_prev_min",
+    -0.304
+   ],
+   [
+    "freq_range",
+    0.292
+   ],
+   [
+    "p_grad_max",
+    0.27
+   ],
+   [
+    "p_cv",
+    -0.224
+   ],
+   [
+    "n_visited_30",
+    0.22
+   ]
+  ]
+ },
+ "crossGPT_gpt_decision_trace_2": {
+  "top1": 0.05,
+  "top3": 0.12,
+  "nll": 3.334,
+  "top_weights": [
+   [
+    "d_prev_min",
+    -0.448
+   ],
+   [
+    "n_visited_30",
+    0.385
+   ],
+   [
+    "p_skew",
+    -0.261
+   ],
+   [
+    "cand_index",
+    0.239
+   ],
+   [
+    "p_sobel_mean",
+    -0.237
+   ],
+   [
+    "freq_range",
+    0.228
+   ]
+  ]
+ }
+}

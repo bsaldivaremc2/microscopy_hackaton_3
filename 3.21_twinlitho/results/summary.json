@@ -1,0 +1,182 @@
+{
+ "Held-out layouts|Uniform": {
+  "IoU": 0.129,
+  "Dice": 0.189,
+  "edge_nm": 2.449,
+  "undefined": 6,
+  "mean_dose": 0.292,
+  "ms": 0.0,
+  "missed_px": 886.2,
+  "excess_px": 61.7
+ },
+ "Held-out layouts|Physics 35": {
+  "IoU": 0.32,
+  "Dice": 0.416,
+  "edge_nm": 0.792,
+  "undefined": 4,
+  "mean_dose": 0.331,
+  "ms": 31.0,
+  "missed_px": 647.1,
+  "excess_px": 30.1
+ },
+ "Held-out layouts|IoU-opt 300": {
+  "IoU": 0.973,
+  "Dice": 0.985,
+  "edge_nm": 0.018,
+  "undefined": 0,
+  "mean_dose": 0.545,
+  "ms": 482.1,
+  "missed_px": 0.4,
+  "excess_px": 12.5
+ },
+ "Held-out layouts|Robust-opt 300": {
+  "IoU": 0.635,
+  "Dice": 0.748,
+  "edge_nm": 0.457,
+  "undefined": 0,
+  "mean_dose": 0.826,
+  "ms": 1132.4,
+  "missed_px": 14.6,
+  "excess_px": 468.3
+ },
+ "Held-out layouts|U-Net": {
+  "IoU": 0.929,
+  "Dice": 0.961,
+  "edge_nm": 0.057,
+  "undefined": 0,
+  "mean_dose": 0.573,
+  "ms": 3.9,
+  "missed_px": 6.0,
+  "excess_px": 52.2
+ },
+ "Held-out layouts|U-Net + refine 30": {
+  "IoU": 0.964,
+  "Dice": 0.981,
+  "edge_nm": 0.025,
+  "undefined": 0,
+  "mean_dose": 0.539,
+  "ms": 52.4,
+  "missed_px": 2.8,
+  "excess_px": 25.8
+ },
+ "Unseen bowties|Uniform": {
+  "IoU": 0.652,
+  "Dice": 0.789,
+  "edge_nm": 0.968,
+  "undefined": 0,
+  "mean_dose": 0.219,
+  "ms": 0.0,
+  "missed_px": 285.1,
+  "excess_px": 31.4
+ },
+ "Unseen bowties|Physics 35": {
+  "IoU": 0.795,
+  "Dice": 0.886,
+  "edge_nm": 0.544,
+  "undefined": 0,
+  "mean_dose": 0.239,
+  "ms": 31.3,
+  "missed_px": 179.9,
+  "excess_px": 0.0
+ },
+ "Unseen bowties|IoU-opt 300": {
+  "IoU": 1.0,
+  "Dice": 1.0,
+  "edge_nm": 0.001,
+  "undefined": 0,
+  "mean_dose": 0.439,
+  "ms": 481.7,
+  "missed_px": 0.0,
+  "excess_px": 0.4
+ },
+ "Unseen bowties|Robust-opt 300": {
+  "IoU": 0.84,
+  "Dice": 0.913,
+  "edge_nm": 0.421,
+  "undefined": 0,
+  "mean_dose": 0.49,
+  "ms": 1046.4,
+  "missed_px": 0.5,
+  "excess_px": 166.0
+ },
+ "Unseen bowties|U-Net": {
+  "IoU": 0.861,
+  "Dice": 0.925,
+  "edge_nm": 0.728,
+  "undefined": 0,
+  "mean_dose": 0.501,
+  "ms": 3.2,
+  "missed_px": 13.9,
+  "excess_px": 127.0
+ },
+ "Unseen bowties|U-Net + refine 30": {
+  "IoU": 0.994,
+  "Dice": 0.997,
+  "edge_nm": 0.015,
+  "undefined": 0,
+  "mean_dose": 0.426,
+  "ms": 53.6,
+  "missed_px": 0.0,
+  "excess_px": 5.0
+ },
+ "Process shift|Uniform": {
+  "IoU": 0.003,
+  "Dice": 0.005,
+  "edge_nm": 4.673,
+  "undefined": 10,
+  "mean_dose": 0.292,
+  "ms": 0.0,
+  "missed_px": 1162.9,
+  "excess_px": 5.3
+ },
+ "Process shift|Physics 35": {
+  "IoU": 0.082,
+  "Dice": 0.127,
+  "edge_nm": 1.941,
+  "undefined": 6,
+  "mean_dose": 0.331,
+  "ms": 30.9,
+  "missed_px": 1007.1,
+  "excess_px": 10.7
+ },
+ "Process shift|IoU-opt 300": {
+  "IoU": 0.213,
+  "Dice": 0.307,
+  "edge_nm": 1.011,
+  "undefined": 5,
+  "mean_dose": 0.545,
+  "ms": 487.5,
+  "missed_px": 767.2,
+  "excess_px": 149.2
+ },
+ "Process shift|Robust-opt 300": {
+  "IoU": 0.29,
+  "Dice": 0.433,
+  "edge_nm": 0.948,
+  "undefined": 0,
+  "mean_dose": 0.825,
+  "ms": 1188.4,
+  "missed_px": 749.2,
+  "excess_px": 175.4
+ },
+ "Process shift|U-Net": {
+  "IoU": 0.215,
+  "Dice": 0.31,
+  "edge_nm": 1.02,
+  "undefined": 5,
+  "mean_dose": 0.573,
+  "ms": 4.3,
+  "missed_px": 762.8,
+  "excess_px": 151.8
+ },
+ "Process shift|U-Net + refine 30": {
+  "IoU": 0.211,
+  "Dice": 0.306,
+  "edge_nm": 1.011,
+  "undefined": 5,
+  "mean_dose": 0.539,
+  "ms": 53.1,
+  "missed_px": 772.3,
+  "excess_px": 148.9
+ }
+}

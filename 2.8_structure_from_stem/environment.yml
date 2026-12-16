@@ -1,0 +1,16 @@
+name: stem28
+channels: [conda-forge, pytorch, nvidia]
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - torch==2.11.0
+      - timm
+      - numpy
+      - pandas
+      - pyarrow
+      - pillow
+      - pymatgen
+      - jarvis-tools
+      - huggingface_hub
+      - matplotlib

@@ -1,0 +1,22 @@
+{
+ "cv_by_kind": {
+  "astig": 0.899,
+  "detector": 0.865,
+  "drift": 0.709,
+  "focus": 0.894,
+  "sample": 0.903
+ },
+ "cv_by_specimen": {
+  "au": 0.958,
+  "bio": 0.949,
+  "gr": 0.834,
+  "si": 0.827,
+  "sto": 0.792
+ },
+ "dev": {
+  "all": 89.8,
+  "contested": 82.2,
+  "final": 86.0,
+  "cases": 30
+ }
+}

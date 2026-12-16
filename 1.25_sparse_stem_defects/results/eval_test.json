@@ -1,0 +1,343 @@
+{
+ "0.01|direct": {
+  "precision": 0.001,
+  "recall": 0.805,
+  "f1": 0.003,
+  "loc_err_px": 1.615,
+  "thr": 0.002,
+  "ms_per_image": 28.4
+ },
+ "0.01|direct+pp": {
+  "precision": 0.003,
+  "recall": 0.252,
+  "f1": 0.007,
+  "loc_err_px": 1.744,
+  "thr": 0.046,
+  "ms_per_image": 28.8
+ },
+ "0.01|interp+det": {
+  "precision": 0.002,
+  "recall": 0.411,
+  "f1": 0.005,
+  "loc_err_px": 1.852,
+  "thr": 0.002,
+  "ms_per_image": 39.3,
+  "recon_psnr_db": 20.53
+ },
+ "0.01|recon+det": {
+  "precision": 0.002,
+  "recall": 0.28,
+  "f1": 0.004,
+  "loc_err_px": 1.979,
+  "thr": 0.002,
+  "ms_per_image": 49.3,
+  "recon_psnr_db": 23.43
+ },
+ "0.01|recon+det_ft": {
+  "precision": 0.083,
+  "recall": 0.16,
+  "f1": 0.11,
+  "loc_err_px": 0.778,
+  "thr": 0.188,
+  "ms_per_image": 41.6,
+  "recon_psnr_db": 23.43
+ },
+ "0.02|direct": {
+  "precision": 0.002,
+  "recall": 0.798,
+  "f1": 0.003,
+  "loc_err_px": 1.648,
+  "thr": 0.002,
+  "ms_per_image": 18.6
+ },
+ "0.02|direct+pp": {
+  "precision": 0.004,
+  "recall": 0.321,
+  "f1": 0.008,
+  "loc_err_px": 1.721,
+  "thr": 0.046,
+  "ms_per_image": 45.4
+ },
+ "0.02|interp+det": {
+  "precision": 0.003,
+  "recall": 0.373,
+  "f1": 0.005,
+  "loc_err_px": 1.853,
+  "thr": 0.002,
+  "ms_per_image": 28.4,
+  "recon_psnr_db": 20.64
+ },
+ "0.02|recon+det": {
+  "precision": 0.006,
+  "recall": 0.015,
+  "f1": 0.008,
+  "loc_err_px": 2.263,
+  "thr": 0.1,
+  "ms_per_image": 90.0,
+  "recon_psnr_db": 23.81
+ },
+ "0.02|recon+det_ft": {
+  "precision": 0.158,
+  "recall": 0.239,
+  "f1": 0.19,
+  "loc_err_px": 0.702,
+  "thr": 0.22,
+  "ms_per_image": 70.0,
+  "recon_psnr_db": 23.81
+ },
+ "0.05|direct": {
+  "precision": 0.002,
+  "recall": 0.823,
+  "f1": 0.004,
+  "loc_err_px": 1.633,
+  "thr": 0.002,
+  "ms_per_image": 31.8
+ },
+ "0.05|direct+pp": {
+  "precision": 0.079,
+  "recall": 0.168,
+  "f1": 0.107,
+  "loc_err_px": 1.416,
+  "thr": 0.117,
+  "ms_per_image": 56.1
+ },
+ "0.05|interp+det": {
+  "precision": 0.007,
+  "recall": 0.027,
+  "f1": 0.011,
+  "loc_err_px": 1.991,
+  "thr": 0.086,
+  "ms_per_image": 58.3,
+  "recon_psnr_db": 20.95
+ },
+ "0.05|recon+det": {
+  "precision": 0.047,
+  "recall": 0.066,
+  "f1": 0.055,
+  "loc_err_px": 1.957,
+  "thr": 0.1,
+  "ms_per_image": 35.5,
+  "recon_psnr_db": 24.18
+ },
+ "0.05|recon+det_ft": {
+  "precision": 0.389,
+  "recall": 0.316,
+  "f1": 0.349,
+  "loc_err_px": 0.647,
+  "thr": 0.301,
+  "ms_per_image": 43.0,
+  "recon_psnr_db": 24.18
+ },
+ "0.1|direct": {
+  "precision": 0.002,
+  "recall": 0.779,
+  "f1": 0.005,
+  "loc_err_px": 1.663,
+  "thr": 0.002,
+  "ms_per_image": 33.8
+ },
+ "0.1|direct+pp": {
+  "precision": 0.259,
+  "recall": 0.37,
+  "f1": 0.305,
+  "loc_err_px": 1.047,
+  "thr": 0.188,
+  "ms_per_image": 47.7
+ },
+ "0.1|interp+det": {
+  "precision": 0.092,
+  "recall": 0.105,
+  "f1": 0.098,
+  "loc_err_px": 1.581,
+  "thr": 0.188,
+  "ms_per_image": 55.2,
+  "recon_psnr_db": 21.47
+ },
+ "0.1|recon+det": {
+  "precision": 0.411,
+  "recall": 0.127,
+  "f1": 0.194,
+  "loc_err_px": 1.509,
+  "thr": 0.117,
+  "ms_per_image": 81.3,
+  "recon_psnr_db": 24.52
+ },
+ "0.1|recon+det_ft": {
+  "precision": 0.598,
+  "recall": 0.489,
+  "f1": 0.538,
+  "loc_err_px": 0.607,
+  "thr": 0.352,
+  "ms_per_image": 44.9,
+  "recon_psnr_db": 24.52
+ },
+ "0.2|direct": {
+  "precision": 0.007,
+  "recall": 0.085,
+  "f1": 0.013,
+  "loc_err_px": 1.707,
+  "thr": 0.063,
+  "ms_per_image": 53.4
+ },
+ "0.2|direct+pp": {
+  "precision": 0.564,
+  "recall": 0.641,
+  "f1": 0.6,
+  "loc_err_px": 0.899,
+  "thr": 0.257,
+  "ms_per_image": 39.2
+ },
+ "0.2|interp+det": {
+  "precision": 0.104,
+  "recall": 0.678,
+  "f1": 0.18,
+  "loc_err_px": 1.276,
+  "thr": 0.161,
+  "ms_per_image": 65.3,
+  "recon_psnr_db": 22.52
+ },
+ "0.2|recon+det": {
+  "precision": 0.59,
+  "recall": 0.452,
+  "f1": 0.512,
+  "loc_err_px": 1.136,
+  "thr": 0.117,
+  "ms_per_image": 70.9,
+  "recon_psnr_db": 25.07
+ },
+ "0.2|recon+det_ft": {
+  "precision": 0.803,
+  "recall": 0.72,
+  "f1": 0.759,
+  "loc_err_px": 0.571,
+  "thr": 0.411,
+  "ms_per_image": 76.0,
+  "recon_psnr_db": 25.07
+ },
+ "0.3|direct": {
+  "precision": 0.015,
+  "recall": 0.262,
+  "f1": 0.028,
+  "loc_err_px": 1.627,
+  "thr": 0.063,
+  "ms_per_image": 60.6
+ },
+ "0.3|direct+pp": {
+  "precision": 0.764,
+  "recall": 0.762,
+  "f1": 0.763,
+  "loc_err_px": 0.805,
+  "thr": 0.301,
+  "ms_per_image": 48.6
+ },
+ "0.3|interp+det": {
+  "precision": 0.141,
+  "recall": 0.819,
+  "f1": 0.24,
+  "loc_err_px": 0.979,
+  "thr": 0.188,
+  "ms_per_image": 32.6,
+  "recon_psnr_db": 23.57
+ },
+ "0.3|recon+det": {
+  "precision": 0.744,
+  "recall": 0.678,
+  "f1": 0.709,
+  "loc_err_px": 0.852,
+  "thr": 0.137,
+  "ms_per_image": 41.9,
+  "recon_psnr_db": 25.62
+ },
+ "0.3|recon+det_ft": {
+  "precision": 0.867,
+  "recall": 0.858,
+  "f1": 0.862,
+  "loc_err_px": 0.561,
+  "thr": 0.411,
+  "ms_per_image": 51.4,
+  "recon_psnr_db": 25.62
+ },
+ "0.5|direct": {
+  "precision": 0.161,
+  "recall": 0.094,
+  "f1": 0.119,
+  "loc_err_px": 1.426,
+  "thr": 0.086,
+  "ms_per_image": 43.9
+ },
+ "0.5|direct+pp": {
+  "precision": 0.888,
+  "recall": 0.82,
+  "f1": 0.853,
+  "loc_err_px": 0.751,
+  "thr": 0.352,
+  "ms_per_image": 42.8
+ },
+ "0.5|interp+det": {
+  "precision": 0.124,
+  "recall": 0.864,
+  "f1": 0.217,
+  "loc_err_px": 0.791,
+  "thr": 0.257,
+  "ms_per_image": 43.4,
+  "recon_psnr_db": 25.85
+ },
+ "0.5|recon+det": {
+  "precision": 0.89,
+  "recall": 0.885,
+  "f1": 0.887,
+  "loc_err_px": 0.722,
+  "thr": 0.22,
+  "ms_per_image": 49.3,
+  "recon_psnr_db": 27.01
+ },
+ "0.5|recon+det_ft": {
+  "precision": 0.865,
+  "recall": 0.886,
+  "f1": 0.876,
+  "loc_err_px": 0.587,
+  "thr": 0.411,
+  "ms_per_image": 49.1,
+  "recon_psnr_db": 27.01
+ },
+ "1.0|direct": {
+  "precision": 0.737,
+  "recall": 0.77,
+  "f1": 0.754,
+  "loc_err_px": 0.838,
+  "thr": 0.161,
+  "ms_per_image": 32.7
+ },
+ "1.0|direct+pp": {
+  "precision": 0.963,
+  "recall": 0.988,
+  "f1": 0.975,
+  "loc_err_px": 0.669,
+  "thr": 0.301,
+  "ms_per_image": 50.2
+ },
+ "1.0|interp+det": {
+  "precision": 0.899,
+  "recall": 0.972,
+  "f1": 0.934,
+  "loc_err_px": 0.69,
+  "thr": 0.257,
+  "ms_per_image": 33.5
+ },
+ "1.0|recon+det": {
+  "precision": 0.899,
+  "recall": 0.972,
+  "f1": 0.934,
+  "loc_err_px": 0.69,
+  "thr": 0.257,
+  "ms_per_image": 54.7
+ },
+ "1.0|recon+det_ft": {
+  "precision": 0.804,
+  "recall": 0.853,
+  "f1": 0.828,
+  "loc_err_px": 0.628,
+  "thr": 0.352,
+  "ms_per_image": 45.0
+ }
+}

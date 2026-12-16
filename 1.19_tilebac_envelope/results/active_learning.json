@@ -1,0 +1,98 @@
+{
+ "n_cells": 31,
+ "rejected_masks": 38,
+ "rejected_touching_tile_border": 26,
+ "disagreement_median": 0.038,
+ "top10": [
+  {
+   "image": "Tile_29474908_30_dyn_s_R2A_10-png_patch_1_0_s_R2A_10_png.rf.",
+   "cell": 0,
+   "disagreement": 1.0,
+   "ambiguity": 0.135,
+   "border": true,
+   "om_breaks": 0,
+   "score": 0.741
+  },
+  {
+   "image": "Tile_29522812_16_dyn_s_R2A_14-png_patch_0_0_s_R2A_14_png.rf.",
+   "cell": 1,
+   "disagreement": 1.0,
+   "ambiguity": 0.103,
+   "border": true,
+   "om_breaks": 0,
+   "score": 0.731
+  },
+  {
+   "image": "Tile_29522812_16_dyn_s_R2A_14-png_patch_0_0_s_R2A_14_png.rf.",
+   "cell": 0,
+   "disagreement": 1.0,
+   "ambiguity": 0.095,
+   "border": true,
+   "om_breaks": 0,
+   "score": 0.729
+  },
+  {
+   "image": "Tile_29522785_14_dyn_s_R2A_14-png_patch_0_0_s_R2A_14_png.rf.",
+   "cell": 1,
+   "disagreement": 1.0,
+   "ambiguity": 0.074,
+   "border": true,
+   "om_breaks": 2,
+   "score": 0.722
+  },
+  {
+   "image": "Tile_29522714_9_dyn_s_R2A_14-png_patch_1_0_s_R2A_14_png.rf.7",
+   "cell": 0,
+   "disagreement": 1.0,
+   "ambiguity": 0.021,
+   "border": true,
+   "om_breaks": 0,
+   "score": 0.706
+  },
+  {
+   "image": "Tile_29523119_38_dyn_s_R2A_14-png_patch_1_0_s_R2A_14_png.rf.",
+   "cell": 0,
+   "disagreement": 1.0,
+   "ambiguity": 0.018,
+   "border": true,
+   "om_breaks": 0,
+   "score": 0.705
+  },
+  {
+   "image": "Tile_30576997_45_dyn_s_MPSglu_3-png_patch_0_1_s_MPSglu_3_png",
+   "cell": 0,
+   "disagreement": 0.952,
+   "ambiguity": 0.085,
+   "border": true,
+   "om_breaks": 0,
+   "score": 0.702
+  },
+  {
+   "image": "Tile_29523105_37_dyn_s_R2A_14-png_patch_1_1_s_R2A_14_png.rf.",
+   "cell": 0,
+   "disagreement": 0.999,
+   "ambiguity": 0.06,
+   "border": false,
+   "om_breaks": 1,
+   "score": 0.518
+  },
+  {
+   "image": "Tile_30576663_21_dyn_s_MPSglu_3-png_patch_0_1_s_MPSglu_3_png",
+   "cell": 0,
+   "disagreement": 1.0,
+   "ambiguity": 0.014,
+   "border": false,
+   "om_breaks": 2,
+   "score": 0.504
+  },
+  {
+   "image": "Tile_29474588_7_dyn_s_R2A_10-png_patch_0_0_s_R2A_10_png.rf.2",
+   "cell": 0,
+   "disagreement": 1.0,
+   "ambiguity": 0.014,
+   "border": false,
+   "om_breaks": 2,
+   "score": 0.504
+  }
+ ]
+}

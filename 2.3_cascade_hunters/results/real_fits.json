@@ -1,0 +1,212 @@
+[
+ {
+  "panel": "wong2020/fig1c_low_res",
+  "n_cols": 76,
+  "cnn_top": [
+   [
+    "th1.02_w0.7_xi10_eps4",
+    0.126
+   ],
+   [
+    "th1.00_w0.9_xi10_eps4",
+    0.069
+   ],
+   [
+    "th1.04_w0.7_xi10_eps10",
+    0.043
+   ]
+  ],
+  "cnn_mean_theta": 1.035,
+  "cnn_mean_eps": 6.63,
+  "baseline_top": [
+   [
+    "th1.00_w0.9_xi10_eps6",
+    0.075
+   ],
+   [
+    "th1.02_w0.9_xi10_eps4",
+    0.07
+   ],
+   [
+    "th1.00_xi10_eps5",
+    0.068
+   ]
+  ],
+  "authors_twist_deg": 1.06
+ },
+ {
+  "panel": "wong2020/fig1c_high_res",
+  "n_cols": 41,
+  "cnn_top": [
+   [
+    "th1.02_w0.7_xi10_eps4",
+    0.122
+   ],
+   [
+    "th1.00_w0.7_xi10_eps4",
+    0.07
+   ],
+   [
+    "th1.00_w0.9_xi10_eps10",
+    0.041
+   ]
+  ],
+  "cnn_mean_theta": 1.036,
+  "cnn_mean_eps": 6.39,
+  "baseline_top": [
+   [
+    "th1.02_w0.9_xi10_eps4",
+    0.158
+   ],
+   [
+    "th1.04_w0.9_xi10_eps4",
+    0.158
+   ],
+   [
+    "th1.00_w0.9_xi10_eps6",
+    0.156
+   ]
+  ],
+  "authors_twist_deg": 1.06
+ },
+ {
+  "panel": "oh2021/fig1c",
+  "n_cols": 77,
+  "cnn_top": [
+   [
+    "th1.00_xi10_eps10",
+    0.182
+   ],
+   [
+    "th1.00_xi10_eps9",
+    0.065
+   ],
+   [
+    "th1.02_xi10_eps9",
+    0.037
+   ]
+  ],
+  "cnn_mean_theta": 1.031,
+  "cnn_mean_eps": 7.94,
+  "baseline_top": [
+   [
+    "th1.00_w0.7_xi10_eps8",
+    0.293
+   ],
+   [
+    "th1.08_xi10_eps9",
+    0.282
+   ],
+   [
+    "th1.10_xi10_eps9",
+    0.282
+   ]
+  ],
+  "authors_twist_deg": 1.13
+ },
+ {
+  "panel": "oh2021/fig1d",
+  "n_cols": 17,
+  "cnn_top": [
+   [
+    "th1.02_w0.7_xi10_eps10",
+    0.053
+   ],
+   [
+    "th1.02_w0.7_xi10_eps4",
+    0.048
+   ],
+   [
+    "th1.10_xi10_eps4",
+    0.047
+   ]
+  ],
+  "cnn_mean_theta": 1.04,
+  "cnn_mean_eps": 6.97,
+  "baseline_top": [
+   [
+    "th1.06_w0.7_xi10_eps8",
+    0.27
+   ],
+   [
+    "th1.02_w0.7_xi10_eps10",
+    0.264
+   ],
+   [
+    "th1.00_w0.7_xi10_eps10",
+    0.261
+   ]
+  ],
+  "authors_twist_deg": 1.13
+ },
+ {
+  "panel": "choi2021natphys/fig4a",
+  "n_cols": 77,
+  "cnn_top": [
+   [
+    "th1.00_xi10_eps10",
+    0.057
+   ],
+   [
+    "th1.02_w0.7_xi10_eps4",
+    0.046
+   ],
+   [
+    "th1.02_xi10_eps10",
+    0.045
+   ]
+  ],
+  "cnn_mean_theta": 1.034,
+  "cnn_mean_eps": 7.34,
+  "baseline_top": [
+   [
+    "th1.00_w0.7_xi10_eps10",
+    0.179
+   ],
+   [
+    "th1.06_w0.7_xi10_eps10",
+    0.178
+   ],
+   [
+    "th1.08_w0.7_xi10_eps10",
+    0.175
+   ]
+  ],
+  "authors_twist_deg": 1.06
+ },
+ {
+  "panel": "zhang2026/fig1b",
+  "n_cols": 77,
+  "cnn_top": [
+   [
+    "th1.00_w0.7_xi10_eps8",
+    0.052
+   ],
+   [
+    "th1.00_w0.9_xi10_eps4",
+    0.05
+   ],
+   [
+    "th1.02_w0.7_xi10_eps4",
+    0.047
+   ]
+  ],
+  "cnn_mean_theta": 1.039,
+  "cnn_mean_eps": 7.05,
+  "baseline_top": [
+   [
+    "th1.00_w0.7_xi10_eps4",
+    0.061
+   ],
+   [
+    "th1.02_w0.7_xi10_eps4",
+    0.046
+   ],
+   [
+    "th1.04_xi10_eps4",
+    0.04
+   ]
+  ],
+  "authors_twist_deg": 1.06
+ }
+]
