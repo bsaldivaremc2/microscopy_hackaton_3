@@ -1,0 +1,46 @@
+{
+ "n_patterns": 18,
+ "n_reliable": 15,
+ "n_tilts": 14,
+ "M_px_per_deg": [
+  [
+   2.834,
+   58.289
+  ],
+  [
+   24.457,
+   17.458
+  ]
+ ],
+ "zone_axis": [
+  -2.296,
+  2.668
+ ],
+ "zone_axis_sd": [
+  0.26,
+  0.232
+ ],
+ "loo_mae_alpha": 0.6688705650870649,
+ "loo_mae_beta": 0.35912162733554676,
+ "loo_median_err": 0.9189787535568459,
+ "loo_rmse": 0.8588844868919444,
+ "loo_max_err": 1.2911939079966421,
+ "baseline_mean_tilt_median_err": 3.078323904533843,
+ "baseline_mean_tilt_rmse": 3.4586194219312674,
+ "direction_correct": 0.8333333333333334,
+ "n_direction": 30,
+ "mae_alpha": 0.6688705650870649,
+ "base_mae_alpha": 2.966490842490842,
+ "mae_beta": 0.3591216273355464,
+ "base_mae_beta": 0.4412967032967034,
+ "alpha_range": [
+  -7.91,
+  1.34
+ ],
+ "beta_range": [
+  1.83,
+  3.29
+ ],
+ "corr_pred_true_alpha": 0.97416777588255,
+ "corr_pred_true_beta": 0.7951480452364649
+}

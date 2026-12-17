@@ -1,0 +1,100 @@
+{
+ "random (mean of 50)": {
+  "rho": -0.002,
+  "top1": 0.12,
+  "regret": 0.044,
+  "worst": 0.128,
+  "best_dice": 0.8867,
+  "chosen_dice": 0.8426
+ },
+ "consensus Dice": {
+  "rho": 0.819,
+  "top1": 0.4,
+  "regret": 0.0078,
+  "worst": 0.2,
+  "best_dice": 0.8867,
+  "chosen_dice": 0.8789,
+  "per_tomo_rho": {
+   "CryoET008": 0.905,
+   "CryoET020": 0.69,
+   "CryoET024": 0.619,
+   "CryoET030": 0.952,
+   "CryoET042": 0.929
+  }
+ },
+ "fewest lone voxels": {
+  "rho": 0.4583,
+  "top1": 0.4,
+  "regret": 0.0305,
+  "worst": 0.2,
+  "best_dice": 0.8867,
+  "chosen_dice": 0.8562,
+  "per_tomo_rho": {
+   "CryoET008": 0.6,
+   "CryoET020": 0.6,
+   "CryoET024": 0.273,
+   "CryoET030": 0.382,
+   "CryoET042": 0.436
+  }
+ },
+ "fewest minority voxels": {
+  "rho": -0.0568,
+  "top1": 0.0,
+  "regret": 0.0597,
+  "worst": 0.0,
+  "best_dice": 0.8867,
+  "chosen_dice": 0.827,
+  "per_tomo_rho": {
+   "CryoET008": -0.096,
+   "CryoET020": 0.095,
+   "CryoET024": -0.311,
+   "CryoET030": -0.143,
+   "CryoET042": 0.171
+  }
+ },
+ "fewest tiny fragments": {
+  "rho": 0.2095,
+  "top1": 0.0,
+  "regret": 0.0773,
+  "worst": 0.2,
+  "best_dice": 0.8867,
+  "chosen_dice": 0.8094,
+  "per_tomo_rho": {
+   "CryoET008": 0.31,
+   "CryoET020": 0.262,
+   "CryoET024": 0.143,
+   "CryoET030": 0.333,
+   "CryoET042": 0.0
+  }
+ },
+ "vesicle-like fraction": {
+  "rho": 0.3333,
+  "top1": 0.2,
+  "regret": 0.0377,
+  "worst": 0.2,
+  "best_dice": 0.8867,
+  "chosen_dice": 0.8489,
+  "per_tomo_rho": {
+   "CryoET008": 0.119,
+   "CryoET020": 0.381,
+   "CryoET024": 0.548,
+   "CryoET030": 0.619,
+   "CryoET042": 0.0
+  }
+ },
+ "rank-average: consensus + lone + tiny + vesicle (fixed, untuned)": {
+  "rho": 0.6507,
+  "top1": 0.4,
+  "regret": 0.0087,
+  "worst": 0.4,
+  "best_dice": 0.8867,
+  "chosen_dice": 0.8779,
+  "per_tomo_rho": {
+   "CryoET008": 0.786,
+   "CryoET020": 0.807,
+   "CryoET024": 0.405,
+   "CryoET030": 0.732,
+   "CryoET042": 0.524
+  }
+ }
+}

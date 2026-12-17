@@ -1,0 +1,14 @@
+consensus Dice                                                     rho 0.819 top1 0.40 regret 0.0078 worst 0.20
+fewest lone voxels                                                 rho 0.458 top1 0.40 regret 0.0305 worst 0.20
+fewest minority voxels                                             rho -0.057 top1 0.00 regret 0.0597 worst 0.00
+fewest tiny fragments                                              rho 0.209 top1 0.00 regret 0.0773 worst 0.20
+vesicle-like fraction                                              rho 0.333 top1 0.20 regret 0.0377 worst 0.20
+rank-average: consensus + lone + tiny + vesicle (fixed, untuned)   rho 0.651 top1 0.40 regret 0.0087 worst 0.40
+random: {'rho': -0.002, 'top1': 0.12, 'regret': 0.044, 'worst': 0.128, 'best_dice': 0.8867, 'chosen_dice': 0.8426}
+     tomo  disagreement  mean   min   max
+CryoET024         0.809 0.838 0.801 0.878
+CryoET042         0.800 0.841 0.790 0.884
+CryoET030         0.792 0.846 0.802 0.900
+CryoET008         0.788 0.847 0.810 0.888
+CryoET020         0.770 0.843 0.802 0.883
+true Dice range on GT tomograms: {'count': 40.0, 'mean': 0.843, 'std': 0.033, 'min': 0.79, '25%': 0.81, '50%': 0.85, '75%': 0.873, 'max': 0.9}

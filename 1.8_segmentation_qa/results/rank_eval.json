@@ -1,0 +1,72 @@
+{
+ "random (mean of 20)": {
+  "top1": 0.2438,
+  "worst": 0.2391,
+  "rho": -0.0095,
+  "exact": 0.0361,
+  "regret": 0.0568
+ },
+ "consensus mIoU": {
+  "top1": 0.2781,
+  "worst": 0.8343,
+  "rho": 0.5633,
+  "exact": 0.2485,
+  "regret": 0.024
+ },
+ "fewest lone-dissent pixels": {
+  "top1": 0.3373,
+  "worst": 0.7574,
+  "rho": 0.497,
+  "exact": 0.2249,
+  "regret": 0.0275
+ },
+ "fewest minority pixels": {
+  "top1": 0.3373,
+  "worst": 0.7515,
+  "rho": 0.4923,
+  "exact": 0.2071,
+  "regret": 0.0274
+ },
+ "edge alignment": {
+  "top1": 0.1716,
+  "worst": 0.4852,
+  "rho": 0.2663,
+  "exact": 0.0828,
+  "regret": 0.036
+ },
+ "fewest tiny fragments": {
+  "top1": 0.4201,
+  "worst": 0.5503,
+  "rho": 0.3792,
+  "exact": 0.1657,
+  "regret": 0.022
+ },
+ "LightGBM ranker, LOBO (3 seeds)": {
+  "top1": 0.8935,
+  "worst": 0.8521,
+  "rho": 0.8615,
+  "exact": 0.5917,
+  "regret": 0.005
+ },
+ "two-stage: ranker top-1, consensus for the rest": {
+  "top1": 0.8935,
+  "worst": 0.929,
+  "rho": 0.8817,
+  "exact": 0.7278,
+  "regret": 0.005
+ },
+ "ranker without consensus features": {
+  "top1": 0.8817,
+  "worst": 0.7396,
+  "rho": 0.7858,
+  "exact": 0.4497,
+  "regret": 0.0058
+ },
+ "ranker with consensus features only": {
+  "top1": 0.5444,
+  "worst": 0.7041,
+  "rho": 0.5243,
+  "exact": 0.355,
+  "regret": 0.0154
+ }
+}
