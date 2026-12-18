@@ -112,7 +112,9 @@ Requirements: Python 3, PyTorch with CUDA, `segmentation_models_pytorch`, numpy,
 The confidence models are the gradient-boosting regressors fitted on ladder validation (seed 0) that produced the reported numbers. They are stored as plain tree tables (`.npz`, no pickle: node arrays, baseline and feature order). `confidence.py` saves them on every fit. With `--model-dir` it loads them instead of fitting, and gives identical confidences (max difference 0) and identical scorer results:
 
 ```bash
-python confidence.py --model-dir work/runs/1.18/models   # needs results/pred_*.pkl from run.py
+python confidence.py --model-dir work/runs/1.18/models   # uses results/pred_*.pkl from run.py, else the Parquet copies from the zip
 ```
 
-Download: <Google Drive link — TBD>
+Download: [1.18.zip](https://drive.google.com/file/d/1XZfpdUWk3h_zsHrj4CulPgAQSsXWxJ2o/view?usp=drive_link) (97 MB; a `README.md` inside describes every file). It also holds the U-Net predictions of `run.py` as Parquet (`work/runs/1.18/preds/`), so `confidence.py --model-dir` runs without a GPU.
+
+From this folder run `python download_weights.py`. It downloads the zip, checks the SHA-256 of every file and unpacks it into `work/runs/...`, where the scripts read the checkpoints and saved models. By hand: download the zip into this folder and run `unzip 1.18.zip`, or run `python download_weights.py`, which uses a local `1.18.zip` if one is present.

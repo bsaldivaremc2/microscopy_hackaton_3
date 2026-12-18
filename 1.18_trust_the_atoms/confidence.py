@@ -57,7 +57,10 @@ def evaluate(data, csv, method, out):
 
 
 if __name__ == "__main__":
-    V = pd.read_pickle("results/pred_ladder_validation.pkl"); T = pd.read_pickle("results/pred_ladder_test.pkl"); E = pd.read_pickle("results/pred_experimental_None.pkl")
+    def preds(name):   # results/<name>.pkl from run.py, else the parquet copy shipped with the weights zip
+        pkl, pq = f"results/{name}.pkl", f"{C.RUNS}/preds/{name}.parquet"
+        return pd.read_pickle(pkl) if os.path.exists(pkl) else pd.read_parquet(pq)
+    V, T, E = preds("pred_ladder_validation"), preds("pred_ladder_test"), preds("pred_experimental_None")
     ap = argparse.ArgumentParser(); ap.add_argument("--model-dir", help="load saved confidence models from here instead of fitting")
     load = ap.parse_args().model_dir; models = {}
     for meth in ("unet_enh", "unet_direct", "gaussian"):
