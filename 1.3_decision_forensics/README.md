@@ -2,6 +2,8 @@
 
 Given decision traces of simulated and GPT-driven agents that each picked one of 20 candidate patches per step on the same AFM scan, we infer what each agent was optimising. We locate every candidate in the scan, describe it with interpretable image, multi-channel and history features, and fit single-feature rules, two-feature rules and conditional-logit rewards on steps 0–69, scoring once on held-out steps 70–99. **Five of seven simulated agents are recovered as simple objectives (brightest, darkest, smoothest, vertical or horizontal features) with 73–100 % held-out top-1 accuracy vs 5 % random; for GPT, run 0 is best explained by a preference for locations near earlier visits (47 % top-1), but no model transfers between GPT runs (2–6 %), so GPT shows no reproducible objective over image features.**
 
+**Video (under 2 min):** https://youtu.be/a8w8g--j_Nw · **Slides:** [PDF](../docs/1.3_decision_forensics.pdf), [PPTX](../docs/1.3_decision_forensics.pptx) · **Project summary (2 pages):** [PDF](../docs/summaries/1.3_decision_forensics.pdf)
+
 ## Challenge
 
 From the provided decision traces of autonomous-microscopy agents (simulated and GPT), infer the decision objective each agent follows and quantify how well it predicts the agent's choices; the brief asks to complete a statement of the form "the agent appears to prefer ..., quantified by ...". Evaluation used here: held-out top-1 (and top-3) accuracy of predicting the selected candidate among 20; random = 5 %.
@@ -71,6 +73,7 @@ Interpretation:
 | `patchfeats.py` | Patch texture/statistics library |
 | `analyse.py` | Single-feature rules, conditional logit, GPT cross-run -> `work/runs/1.3_features_full.parquet`, `results/analysis.json` |
 | `combos.py` | Two-feature rules, LightGBM lambdarank, locality baselines -> `results/combos.json` |
+| `infer.py` | Scores the saved fitted models on the held-out steps without refitting (`--model-dir`) |
 | `figures.py` | `results/accuracy.png`, `results/decision_examples.png` |
 
 `work/` (relative to the directory you run from) holds downloaded data and intermediate feature tables:
@@ -82,8 +85,8 @@ Interpretation:
 cd 1.3_decision_forensics
 mkdir -p work/runs
 python features.py
-python analyse.py
-python combos.py
+python analyse.py --save-models work/runs/1.3/models   # flag optional: also saves the fitted models
+python combos.py --save-models work/runs/1.3/models
 python figures.py
 ```
 
@@ -91,4 +94,22 @@ Requirements: Python 3, numpy, scipy, pandas, pyarrow, PyTorch (CPU is enough), 
 
 ## Model weights
 
-No trained network weights are needed: all models (rules, conditional logit, LightGBM) are refit from the feature tables in seconds by the scripts above.
+No neural network is involved. The fitted models behind the reported numbers are saved as plain text and JSON (no pickle) in `work/runs/1.3/models/`, written by `analyse.py` and `combos.py` with `--save-models work/runs/1.3/models`:
+
+| File | Size | Contents |
+|---|---|---|
+| `analyse_models.json` | 85 KB | Per trace: the single-feature rule (feature, sign) and the conditional-logit reward (feature order, training mean/std, weights), fitted on steps 0–69; the three GPT cross-run models |
+| `combos_models.json` | 3 KB | Per trace: the two-feature rule (features, signs, sum/product, training mean/std); LightGBM feature order |
+| `lgbm_<trace>.txt` (10 files) | 230–275 KB each (2.7 MB total) | LightGBM lambdarank models (LightGBM text format) |
+
+Inference without refitting (needs `work/runs/1.3_features_full.parquet`, from `features.py` + `analyse.py`):
+
+```bash
+python infer.py --model-dir work/runs/1.3/models
+```
+
+It scores every saved model on held-out steps 70–99 (cross-run models on the held-out run) and checks the result against `results/analysis.json` and `results/combos.json`; all values match.
+
+Download: [1.3.zip](https://drive.google.com/file/d/12yi-tNfZTtMsbIx_heCjjspQSrgVFBHY/view?usp=drive_link) (4.1 MB; a `README.md` inside describes every file).
+
+From this folder run `python download_weights.py`. It downloads the zip, checks the SHA-256 of every file and unpacks it into `work/runs/...`, where the scripts read the saved models. By hand: download the zip into this folder and run `unzip 1.3.zip`, or run `python download_weights.py`, which uses a local `1.3.zip` if one is present.

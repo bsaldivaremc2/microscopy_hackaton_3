@@ -8,6 +8,8 @@ Starting from the organisers' pretrained YOLO26 segmentation of bacterial envelo
 
 There is no ground truth for breaks, so we validated the detector by erasing membrane arcs of known length in real images. **OM breaks of 30 px or more are detected in 77–100 % of cases, with about 1.9 false breaks per 1000 px of contour.** IM breaks are **not** reliably measurable at this dose; we show this and do not claim IM breaks. Measurements from YOLO26 masks agree with those from ground-truth masks: Pearson r is 0.998 for cell length and 0.90 for OM signal, and 0.59–0.65 for break metrics.
 
+**Video (under 2 min):** https://youtu.be/qwz_kT-2tsw · **Slides:** [PDF](../docs/1.19_tilebac_envelope.pdf), [PPTX](../docs/1.19_tilebac_envelope.pptx) · **Project summary (2 pages):** [PDF](../docs/summaries/1.19_tilebac_envelope.pdf)
+
 ## Challenge
 
 - Task: using the TileBac cryo-EM dataset and its pretrained segmentation models, automatically quantify:

@@ -5,6 +5,8 @@ We learn descriptors of atomically resolved (simulated STM) images of a binary S
 - **New situation (added next-nearest-neighbour interaction):** it reaches **0.95**.
 - This matches the textbook physics codebook (0.77 / 0.97 from the image, 0.72 / 0.95 on the true lattice) and is far above the notebook's k-means baseline (0.46 / 0.68).
 
+**Video (under 2 min):** https://youtu.be/vdfP5wyfb28 · **Slides:** [PDF](../docs/2.6_learned_descriptors.pdf), [PPTX](../docs/2.6_learned_descriptors.pptx) · **Project summary (2 pages):** [PDF](../docs/summaries/2.6_learned_descriptors.pdf)
+
 ## Challenge
 
 Organiser: Rama Vasudevan (ORNL). Learn descriptors for atomically resolved images that are competitive with textbook physics-based descriptors, without imposing physics priors such as symmetry. The method should keep working in a new situation, namely when next-nearest-neighbour (NNN) interactions are added to the Ising model. Performance is gauged by how well images generated with different model parameters can be told apart. Our metric is the exact parameter-identification rate under the notebook's nearest-library protocol.
@@ -105,7 +107,7 @@ The code uses no `work/` paths, because all images are simulated.
 |---|---|
 | `sim.py` | Kawasaki Monte Carlo with NN (w0) and NNN (w1) energies; STM rendering as in the notebook |
 | `desc.py` | lattice detection from the image and all descriptors (`MERGE_Z` sets the merge threshold, default 1.2) |
-| `evaluate.py` | scenarios A and B, nearest-library identification → `results/eval.json` |
+| `evaluate.py` | scenarios A and B, nearest-library identification → `results/eval.json`; `--save-model` / `--model-dir` save / load the fitted state |
 | `figures.py` | `results/accuracy.png` |
 
 ```bash
@@ -113,8 +115,24 @@ pip install numpy scipy scikit-learn numba matplotlib
 python evaluate.py | tee results/eval_log.txt
 python figures.py
 MERGE_Z=0.9 python evaluate.py      # threshold sweep (overwrites results/eval.json)
+python evaluate.py --save-model work/runs/2.6/models                          # also save the fitted state
+python evaluate.py --model-dir work/runs/2.6/models --out /tmp/eval.json      # load it: no library simulation or fitting
 ```
 
 ## Model weights
 
-No trained weights are needed. All descriptors are computed or fitted on the fly from the simulated library.
+No network. Several parts are fitted on the library images of each scenario, so they are saved in `work/runs/2.6/models/` (MERGE_Z = 1.2):
+
+| File | Size | Content |
+|---|---|---|
+| `descriptors_A.npz` | 142 KB | scenario A: parameter grid; learned merge groups (512 ints, 14 groups); pixel-window scaler + 12 k-means centres (notebook baseline); 32 k-means centres on 5×5 site neighbourhoods; library mean descriptor per parameter value for all 8 descriptors |
+| `descriptors_B.npz` | 152 KB | same for scenario B (16 groups) |
+| `meta.json` | 1 KB | merge threshold, seeds, lattice settings, array definitions, distances |
+
+Not stored, because it is recomputed per image: lattice detection and the per-image 2-means site classification.
+
+`python evaluate.py --model-dir work/runs/2.6/models` loads them and only simulates and identifies the test images (2 min instead of 5). Loaded and freshly fitted runs both give exactly `results/eval.json` (0.74 / 0.95 for the learned merge).
+
+Download: [2.6.zip](https://drive.google.com/file/d/1uunF1khjd6Scckyj8lC0K35RpvuZfkkN/view?usp=drive_link) (0.3 MB; a `README.md` inside describes every file).
+
+From this folder run `python download_weights.py`. It downloads the zip, checks the SHA-256 of every file and unpacks it into `work/runs/...`, where the scripts read the saved models. By hand: download the zip into this folder and run `unzip 2.6.zip`, or run `python download_weights.py`, which uses a local `2.6.zip` if one is present.

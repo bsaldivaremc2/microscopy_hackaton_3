@@ -2,6 +2,8 @@
 
 Inverse electron-beam lithography: find a dose map whose developed resist pattern matches a target layout. Using the organisers' simulator and benchmark protocol unchanged, we optimise the soft-developed pattern directly on the GPU instead of the notebook's exposure-matching objective, and train a U-Net planner through the differentiable twin. **IoU-opt reaches IoU 0.973 on held-out layouts and 1.000 on unseen bowties vs 0.320 and 0.795 for the notebook's Physics-35 baseline; the U-Net plus 30 refinement steps reaches 0.964 / 0.994 in about 52 ms per layout, and pure U-Net inference 0.929 / 0.861 in 4 ms.** Under the unknown process shift, a robust design over a prior around the nominal process gives IoU 0.290 vs 0.082 for the baseline, with no missing contours.
 
+**Video (under 2 min):** https://youtu.be/Gu9F4mUjiL4 · **Slides:** [PDF](../docs/3.21_twinlitho.pdf), [PPTX](../docs/3.21_twinlitho.pptx) · **Project summary (2 pages):** [PDF](../docs/summaries/3.21_twinlitho.pdf)
+
 ## Challenge
 
 Plan exposure doses for target layouts in the TwinLitho reduced-order e-beam lithography twin (`KenanElibol/TwinLitho`, `TwinLitho_Challenge.ipynb`). Metrics from the notebook: IoU and Dice of the developed pattern vs target, edge error (nm), number of layouts with undefined (missing) contours, and dose-prediction wall time per layout. Three splits: held-out layouts, unseen bowties, and a process shift that planners do not see.
@@ -114,4 +116,6 @@ Requirements: Python 3, PyTorch with CUDA, `segmentation_models_pytorch`, numpy,
 
 IoU-opt and robust-opt need no trained weights.
 
-Download: <Google Drive link — TBD>
+Download: [3.21.zip](https://drive.google.com/file/d/1X19DSxId8YT3r6lK03SUwqNSjnrXUHSl/view?usp=drive_link) (57 MB; a `README.md` inside describes every file).
+
+From this folder run `python download_weights.py`. It downloads the zip, checks the SHA-256 of every file and unpacks it into `work/runs/...`, where the scripts read the checkpoints. By hand: download the zip into this folder and run `unzip 3.21.zip`, or run `python download_weights.py`, which uses a local `3.21.zip` if one is present.

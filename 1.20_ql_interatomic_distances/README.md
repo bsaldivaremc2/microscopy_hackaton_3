@@ -2,6 +2,8 @@
 
 Measuring interatomic distances in quintuple-layer (QL) In₂Se₃ requires finding every atomic column with picometre precision, including across the van der Waals gap. We compare the conventional Atomap workflow named in the brief with a U-Net that predicts per-site column heatmaps plus sub-pixel offset maps, using one shared evaluation code. On 100 held-out simulated test images (about 9400 columns), **the U-Net finds all columns (detection 1.000 vs 0.780 for Atomap), cuts the mean position error from 9.95 to 1.22 pm, and removes Atomap's systematic +6.04 pm overestimate of the van der Waals gap (U-Net −0.01 ± 1.42 pm)**.
 
+**Video (under 2 min):** https://youtu.be/go-TtZKmBHE · **Slides:** [PDF](../docs/1.20_ql_interatomic_distances.pdf), [PPTX](../docs/1.20_ql_interatomic_distances.pptx) · **Project summary (2 pages):** [PDF](../docs/summaries/1.20_ql_interatomic_distances.pdf)
+
 ## Challenge
 
 Locate atomic columns in HAADF-STEM images of quintuple-layer materials and measure in-plane, out-of-plane and van der Waals-gap interatomic distances accurately, comparing against a conventional method (Atomap). Metric from the brief: columns matched within 0.5 Å; we report detection rate, false detections, position error (pm) and distance errors (pm).
@@ -85,4 +87,6 @@ Requirements: Python 3, PyTorch with CUDA, `segmentation_models_pytorch`, numpy,
 |---|---|---|
 | `unet.pt` | 97.9 MB | ResNet34 U-Net, heatmaps + offsets (place in `work/runs/1.20/`) |
 
-Download: <Google Drive link — TBD>
+Download: [1.20.zip](https://drive.google.com/file/d/1F9XHT_qulUWm6mmdW8SH5rUXMy0UYzFV/view?usp=drive_link) (98 MB; a `README.md` inside describes every file).
+
+From this folder run `python download_weights.py`. It downloads the zip, checks the SHA-256 of every file and unpacks it into `work/runs/...`, where the scripts read the checkpoints. By hand: download the zip into this folder and run `unzip 1.20.zip`, or run `python download_weights.py`, which uses a local `1.20.zip` if one is present.

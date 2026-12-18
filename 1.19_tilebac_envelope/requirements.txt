@@ -1,0 +1,8 @@
+# Challenge 1.19: Python 3.12. Pinned to the versions used for the reported results.
+matplotlib==3.11.2
+numpy==2.5.5
+opencv-python==5.1.0.95
+pandas==2.3.3
+pyarrow==26.0.1
+scipy==1.18.1
+ultralytics==8.4.240

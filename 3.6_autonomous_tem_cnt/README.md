@@ -2,6 +2,8 @@
 
 An autonomous agent drives the `tem_sim` virtual TEM over a carbon-nanotube sample and estimates the distribution of tube diameters as instrument time accumulates. It starts from a prior predicted from the sample's reactor log, surveys at low magnification with a U-Net tube detector, zooms on each detected tube, and measures its diameter with a CNN regressor that also decides whether a tube is present. On the 25 unseen eval samples, the 1-Wasserstein distance to the true distribution falls from 1.787 nm (prior only, 0 s) to **0.808 nm after 480 s**. The pooled training distribution baseline scores 4.229 nm.
 
+**Video (under 2 min):** https://youtu.be/bVSIT0UrhNk · **Slides:** [PDF](../docs/3.6_autonomous_tem_cnt.pdf), [PPTX](../docs/3.6_autonomous_tem_cnt.pptx) · **Project summary (2 pages):** [PDF](../docs/summaries/3.6_autonomous_tem_cnt.pdf)
+
 ## Challenge
 
 Build an agent that chooses TEM imaging conditions and measurements so that it estimates the CNT diameter distribution of a sample in as little instrument time as possible. The score is the 1-Wasserstein distance (W1, nm) between the estimated and true diameter distributions, as a function of instrument time. Scoring uses the organisers' `score.py`.
@@ -123,4 +125,6 @@ The final agent needs two checkpoints in `work/runs/3.6/`:
 
 `diam.pt` (44.8 MB) is the earlier regressor without a presence head. It is needed only to regenerate the hard examples with `gen_hard.py`.
 
-Download: <Google Drive link — TBD>
+Download: [3.6.zip](https://drive.google.com/file/d/1_eO_Wm3yzKbK6XR2yPPkpuhcUGwbtWlm/view?usp=drive_link) (147 MB; a `README.md` inside describes every file).
+
+From this folder run `python download_weights.py`. It downloads the zip, checks the SHA-256 of every file and unpacks it into `work/runs/...`, where the scripts read the checkpoints. By hand: download the zip into this folder and run `unzip 3.6.zip`, or run `python download_weights.py`, which uses a local `3.6.zip` if one is present.

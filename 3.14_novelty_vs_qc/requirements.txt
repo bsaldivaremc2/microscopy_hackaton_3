@@ -1,0 +1,7 @@
+# Challenge 3.14: Python 3.12. Pinned to the versions used for the reported results.
+lightgbm==4.7.0
+matplotlib==3.11.2
+mexpsimu==0.1.1
+numpy==2.5.5
+scikit-learn==1.10.0
+scipy==1.18.1

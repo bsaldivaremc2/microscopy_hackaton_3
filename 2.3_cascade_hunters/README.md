@@ -2,6 +2,8 @@
 
 We identify the theory parameters (twist angle θ, dielectric screening ε, tunnelling ratio w0/w1) behind a simulated STM dI/dV cascade of magic-angle twisted bilayer graphene. A ResNet18 classifier over the 86 grid cascades is trained on an unlimited stream of pseudo-experiments from the organisers' own forward model. It is combined with a decision rule that maximises the expected near-hit score. On the 60 dev pseudo-experiments, under the official scorer, it reaches a **weighted near-hit rate of 1.000 (all exact hits)**, against 0.833 for the organisers' correlation-matcher baseline. On 3000 fresh synthetic held-out items it also scores 1.000 at every difficulty level.
 
+**Video (under 2 min):** https://youtu.be/zKfNKqTPzfs · **Slides:** [PDF](../docs/2.3_cascade_hunters.pdf), [PPTX](../docs/2.3_cascade_hunters.pptx) · **Project summary (2 pages):** [PDF](../docs/summaries/2.3_cascade_hunters.pdf)
+
 ## Challenge
 
 - **Scored task (task 2):** for each of 240 test pseudo-experiments, identify the theory grid point (θ, ε, w0/w1).
@@ -97,4 +99,6 @@ Requirements: Python 3, PyTorch, timm, numpy, scipy, the `cascade_hunters` packa
 
 Place it in `work/runs/2.3/`.
 
-Download: <Google Drive link — TBD>
+Download: [2.3.zip](https://drive.google.com/file/d/15IAvTyMkHW_GS6TmLD4HvMBnFaXpZVT7/view?usp=drive_link) (45 MB; a `README.md` inside describes every file).
+
+From this folder run `python download_weights.py`. It downloads the zip, checks the SHA-256 of every file and unpacks it into `work/runs/...`, where the scripts read the checkpoints. By hand: download the zip into this folder and run `unzip 2.3.zip`, or run `python download_weights.py`, which uses a local `2.3.zip` if one is present.

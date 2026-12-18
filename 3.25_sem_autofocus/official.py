@@ -5,6 +5,7 @@ acquired micrograph is featurised with exactly the same functions, and the same 
 against an adapter that turns SEMSimulator into the offline `Ep` interface.
 
     python official.py --fold 0 [--measures lmin_s2,lmin_s1,lmin_s4,tenengrad,normvar] [--aux] [--escapes 1]
+    python official.py --fold 0 --load work/runs/3.25/models/star_5m   # saved fold models, no fitting (measures/aux from config.json)
 """
 import argparse, json, os, time
 import numpy as np
@@ -88,13 +89,20 @@ def main():
     ap.add_argument("--escapes", type=int, default=1)
     ap.add_argument("--starts", type=int, default=100)
     ap.add_argument("--max_steps", type=int, default=50)
+    ap.add_argument("--load", help="folder with models saved by learned.py --save (skips fitting)")
     a = ap.parse_args()
+    if a.load:
+        cfg = json.load(open(f"{a.load}/config.json")); a.measures, a.aux = ",".join(cfg["measures"]), cfg["aux"]
     measures = a.measures.split(",")
     assert measures[0] == "lmin_s2"
-    tables = load("lmin_s2")
-    L.use_measures(tables, measures, aux=a.aux)
-    f = next(f for f in folds() if f["fold"] == a.fold)
-    m1, m2 = L.fit(tables, f["train"], L.STAR2), L.fit(tables, f["train"], L.STAR1)
+    if a.load:
+        L.N_LOG[0] = len(measures) if a.aux else 0           # as use_measures() sets it
+        m1, m2 = L.load_models(f"{a.load}/fold{a.fold}.npz")
+    else:
+        tables = load("lmin_s2")
+        L.use_measures(tables, measures, aux=a.aux)
+        f = next(f for f in folds() if f["fold"] == a.fold)
+        m1, m2 = L.fit(tables, f["train"], L.STAR2), L.fit(tables, f["train"], L.STAR1)
     pol = make_live_policy(m1, m2, a.escapes)
 
     def ctl(sim):
@@ -110,7 +118,7 @@ def main():
     print(json.dumps(res), f"{time.time()-t0:.0f}s", flush=True)
     with open("results/controller_results.jsonl", "a") as fh:
         fh.write(json.dumps(dict(run=f"learned_star{'_aux' if a.aux else ''}_esc{a.escapes}", measures=a.measures,
-                                 fold=a.fold, starts=a.starts, max_steps=a.max_steps, **res)) + "\n")
+                                 fold=a.fold, starts=a.starts, max_steps=a.max_steps, **({"models": a.load} if a.load else {}), **res)) + "\n")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,9 @@
+# Challenge 3.10: Python 3.12. Pinned to the versions used for the reported results.
+# PyTorch wheels with CUDA 12.8 (RTX 50xx); for CPU-only drop the next line.
+--extra-index-url https://download.pytorch.org/whl/cu128
+numpy==2.5.5
+scikit-learn==1.10.0
+torch==2.11.0
+
+# Also imported from organiser code added to the path at run time (cloned under work/repos/, see README):
+#   evaluation, simulator

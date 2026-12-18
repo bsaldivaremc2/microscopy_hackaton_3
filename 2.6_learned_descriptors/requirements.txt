@@ -1,0 +1,6 @@
+# Challenge 2.6: Python 3.12. Pinned to the versions used for the reported results.
+matplotlib==3.11.2
+numba==0.68.1
+numpy==2.5.5
+scikit-learn==1.10.0
+scipy==1.18.1

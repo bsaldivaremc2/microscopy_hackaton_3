@@ -2,6 +2,8 @@
 
 Atom-column finders must be accurate and must say when not to trust them. We replace the starter's Gaussian smoothing by a U-Net column heatmap fed through the **same fixed finder**, and replace the starter's image confidence by a gradient-boosting model of image F1 trained only on validation scenes. On the held-out noise-ladder test (4848 images, official scorer), **F1 rises from 0.956 to 0.993 and the matched position error falls from 0.461 to 0.251 px vs the starter's Gaussian baseline; the failure rate among the 25 % most-trusted images falls from 6.9 % to 0 %**. On the 10 experimental images (never used for training or tuning) F1 rises from 0.927 to 0.964 and error from 0.261 to 0.169 px.
 
+**Video (under 2 min):** https://youtu.be/6ncYBEiUCtE · **Slides:** [PDF](../docs/1.18_trust_the_atoms.pdf), [PPTX](../docs/1.18_trust_the_atoms.pptx)
+
 ## Challenge
 
 Locate atomic columns in noisy (S)TEM images, attach column- and image-level confidence, and show where the method fails. Starter and scorer: `DL4EM/michack3-trustworthy-atoms` (`atoms_challenge.cli evaluate`): 2-px matching tolerance, pooled F1, mean error of matched columns, selective evaluation at 25/50/75/100 % coverage ranked by image confidence, failure = image F1 < 0.8.
@@ -77,7 +79,7 @@ Files: [`results/eval_summary.json`](results/eval_summary.json) (all methods x c
 | `common.py` | Access to the starter's prepared manifests, normalisation, heatmap targets |
 | `train.py` | Trains the U-Net heatmap model -> `work/runs/1.18/unet_heat.pt` |
 | `run.py` | Runs all four methods and computes trust features on ladder validation/test and experimental sets -> `results/pred_*.pkl` |
-| `confidence.py` | Fits the learned confidence on validation, writes prediction CSVs, runs the official evaluator -> `results/eval_summary.json`, `results/per_image_*.csv` |
+| `confidence.py` | Fits the learned confidence on validation (saved to `work/runs/1.18/models/`; `--model-dir` loads it instead), writes prediction CSVs, runs the official evaluator -> `results/eval_summary.json`, `results/per_image_*.csv` |
 
 `work/` (relative to the directory you run from) holds the cloned starter, its prepared data and checkpoints:
 
@@ -100,10 +102,17 @@ Requirements: Python 3, PyTorch with CUDA, `segmentation_models_pytorch`, numpy,
 
 ## Model weights
 
-| Checkpoint | Size | Role |
+| File | Size | Role |
 |---|---|---|
-| `unet_heat.pt` | 57.4 MB | ResNet18 U-Net column heatmap (place in `work/runs/1.18/`) |
+| `work/runs/1.18/unet_heat.pt` | 57.4 MB | ResNet18 U-Net column heatmap |
+| `work/runs/1.18/models/conf_unet_enh.npz` | 1.2 MB | Learned image confidence for `unet_enh` (300 trees) |
+| `work/runs/1.18/models/conf_unet_direct.npz` | 1.2 MB | Learned image confidence for `unet_direct` |
+| `work/runs/1.18/models/conf_gaussian.npz` | 1.2 MB | Learned image confidence for `gaussian` |
 
-The confidence model is a small gradient-boosting regressor refit by `confidence.py` in seconds; it is not stored.
+The confidence models are the gradient-boosting regressors fitted on ladder validation (seed 0) that produced the reported numbers. They are stored as plain tree tables (`.npz`, no pickle: node arrays, baseline and feature order). `confidence.py` saves them on every fit. With `--model-dir` it loads them instead of fitting, and gives identical confidences (max difference 0) and identical scorer results:
+
+```bash
+python confidence.py --model-dir work/runs/1.18/models   # needs results/pred_*.pkl from run.py
+```
 
 Download: <Google Drive link — TBD>

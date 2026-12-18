@@ -8,6 +8,8 @@ On datasets 1 and 2 (the same two defects, opposite sweep directions):
 - both defects conduct less than the surrounding MoS₂ at positive bias;
 - at **−0.3…−0.7 V** both defects show a small excess current (+2 to +6 pA, SNR 4–14) while the background carries none, in both sweep directions. This is the bias window consistent with a defect-induced in-gap state.
 
+**Video (under 2 min):** https://youtu.be/kgYFzlRIGhU · **Slides:** [PDF](../docs/1.24_cafm_mos2_defects.pdf), [PPTX](../docs/1.24_cafm_mos2_defects.pptx) · **Project summary (2 pages):** [PDF](../docs/summaries/1.24_cafm_mos2_defects.pdf)
+
 ## Challenge
 
 Organiser: UC Merced. The input is cAFM current maps of MoS₂ from −2.0 to +2.0 V in 0.1 V steps, with two scans per bias. The task:

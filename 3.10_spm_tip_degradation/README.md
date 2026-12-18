@@ -2,6 +2,8 @@
 
 We detect AFM/SPM tip degradation while the scan is still running, one line at a time, and classify the failure mode. A strictly causal 1D-CNN + GRU network reads each new trace/retrace line pair and outputs a degradation probability, class probabilities and the tip apex radius. It is trained on synthetic scans from the organisers' digital twin plus the public training scans. The final detector averages the logits of two such networks. On the 50 public validation scans, run through the official streaming harness, it reaches **mean / median latency 105.5 / 13 lines and macro-F1 0.76**. The organisers' baseline reaches 409 / 358 lines and macro-F1 0.10.
 
+**Video (under 2 min):** https://youtu.be/EtD9srTGiPw · **Slides:** [PDF](../docs/3.10_spm_tip_degradation.pdf), [PPTX](../docs/3.10_spm_tip_degradation.pptx) · **Project summary (2 pages):** [PDF](../docs/summaries/3.10_spm_tip_degradation.pdf)
+
 ## Challenge
 
 - **Task:** a streaming detector `Detector(scan_info).step(y, trace, retrace) -> (p_deg, class_probs[5])` that must be strictly causal. The harness audits this by intervention. `finalize()` may return the tip radius per line and a surface.
@@ -115,4 +117,6 @@ Requirements: Python 3, PyTorch, numpy, and the organisers' package dependencies
 
 Both are needed for the final detector. They are small enough to commit to this repository; place them in `work/runs/3.10/` or set `TIPDET_WEIGHTS=path/det_v3.pt,path/det_v4.pt`.
 
-Download: <Google Drive link — TBD>
+Download: [3.10.zip](https://drive.google.com/file/d/1uXzBjzCj3FtDYka0NphdjfGXrWGvW2O3/view?usp=drive_link) (4 MB; a `README.md` inside describes every file).
+
+From this folder run `python download_weights.py`. It downloads the zip, checks the SHA-256 of every file and unpacks it into `work/runs/...`, where the scripts read the checkpoints. By hand: download the zip into this folder and run `unzip 3.10.zip`, or run `python download_weights.py`, which uses a local `3.10.zip` if one is present.

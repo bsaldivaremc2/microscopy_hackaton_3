@@ -2,6 +2,8 @@
 
 Given several candidate segmentations of the same image or tomogram, we rank them without ground truth. On the 2D FIB-SEM set, a two-stage ranker puts the proofread segmentation first in 89 % of images (random 24 %), recovers the whole quality order in 73 % (random 4 %) and finds the worst candidate in 93 %. On cryo-ET vesicles, consensus Dice ranks the 8 predictions with Spearman 0.82 against the ground-truth Dice (random 0.00). A per-pixel disagreement map shows where to look, and image-level disagreement orders the review queue.
 
+**Video (under 2 min):** https://youtu.be/qFokcvvmbuI · **Slides:** [PDF](../docs/1.8_segmentation_qa.pdf), [PPTX](../docs/1.8_segmentation_qa.pptx)
+
 ## Challenge
 
 Rosalind Franklin Institute. Assess segmentation quality and flag likely errors without ground-truth labels: rank all predictions given for each image or tomogram, provide quality metrics and/or spatial maps of probable errors, and a strategy to prioritise expert review.
@@ -77,7 +79,7 @@ The full ranking of the 8 predictions for all 47 tomograms is in `results/cryo_r
 |---|---|
 | `common.py` | paths and loaders (`work/data/1.8_segqa/…`) |
 | `features.py` | 2D candidate features and disagreement maps → `work/runs/1.8/` |
-| `rank.py` | rankers, leave-one-batch-out evaluation → `results/rank_eval.json`, `results/ranking_fib.csv` |
+| `rank.py` | rankers, leave-one-batch-out evaluation → `results/rank_eval.json`, `results/ranking_fib.csv`; saves fold models to `work/runs/1.8/models/`, `--model-dir` loads them instead of fitting |
 | `figures.py` | 2D example figures |
 | `cryo.py` | cryo-ET scores, evaluation and ranking → `results/cryo_*.{json,csv}` |
 
@@ -92,4 +94,18 @@ Requirements: Python 3.10+, numpy, scipy, pandas, pyarrow, scikit-learn, lightgb
 
 ## Model weights
 
-None: the ranker retrains in seconds inside `rank.py`, and the cryo-ET scores are unsupervised.
+Saved to `work/runs/1.8/models/` by every `rank.py` run (LightGBM text format, no pickle; feature order is stored in each file):
+
+| Files | Count | Size | What |
+|---|---|---|---|
+| `all_b<batch>_s<seed>.txt` | 21 | SIZE_ALL | Full-feature ranker, one per held-out batch (1–7) and seed (0–2); produces the "LightGBM ranker" and "Two-stage" rows |
+| `nocons_b<batch>_s<seed>.txt` | 21 | SIZE_NOCONS | Ranker without consensus features (Limitations, 88 %) |
+| `conly_b<batch>_s<seed>.txt` | 21 | SIZE_CONLY | Ranker with consensus features only |
+
+```bash
+python rank.py --model-dir work/runs/1.8/models    # same results/rank_eval.json and ranking_fib.csv, no fitting
+```
+
+For new images (e.g. the organisers' held-back set), compute features with `features.py` and call `rank.score_new(F)`: it averages the 21 `all_*` models and applies the two-stage rule. The cryo-ET part has no fitted parameters: its scores and thresholds are fixed in `cryo.py`.
+
+Download: <Google Drive link — TBD>

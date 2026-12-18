@@ -91,11 +91,29 @@ def apply_merge(h, groups):
     return np.bincount(groups, weights=h, minlength=groups.max() + 1)[1:]
 
 
+class _Scaler:      # loaded StandardScaler: (x - mean) / scale
+    def __init__(self, mean, scale): self.mean_, self.scale_ = mean, scale
+    def transform(self, X): return (X - self.mean_) / self.scale_
+
+
+class _Nearest:     # loaded KMeans: nearest centre (squared Euclidean)
+    def __init__(self, centers): self.cluster_centers_, self.n_clusters = centers, len(centers)
+    def predict(self, X): return ((X ** 2).sum(1)[:, None] - 2 * X @ self.cluster_centers_.T + (self.cluster_centers_ ** 2).sum(1)).argmin(1)
+
+
 class Codebooks:
     """Fitted once on a reference set of images (unlabelled), like the notebook fits its k-means on the target image."""
     def __init__(self, imgs, k_pix=12, k_site=32, seed=0):
         Xp = np.concatenate([pix_windows(im)[::3] for im in imgs]); self.sp = StandardScaler().fit(Xp); self.kp = KMeans(k_pix, n_init=3, random_state=seed).fit(self.sp.transform(Xp))
         Xs = np.concatenate([neigh(lattice_sites(im)[0]) for im in imgs]); self.ks = KMeans(k_site, n_init=3, random_state=seed).fit(Xs)
+
+    def state(self):
+        return dict(pix_scaler_mean=self.sp.mean_, pix_scaler_scale=self.sp.scale_, pix_kmeans_centers=self.kp.cluster_centers_, site_kmeans_centers=self.ks.cluster_centers_)
+
+    @classmethod
+    def from_state(cls, z):
+        cb = cls.__new__(cls); cb.sp = _Scaler(z["pix_scaler_mean"], z["pix_scaler_scale"])
+        cb.kp, cb.ks = _Nearest(z["pix_kmeans_centers"]), _Nearest(z["site_kmeans_centers"]); return cb
 
     def all(self, img, s_true=None):
         v, p = lattice_sites(img); sites = classify_sites(v); hp = np.bincount(self.kp.predict(self.sp.transform(pix_windows(img))), minlength=self.kp.n_clusters)

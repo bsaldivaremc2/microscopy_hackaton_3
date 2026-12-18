@@ -6,6 +6,8 @@ We also report two data-quality findings for the organisers.
 - **Burned-in annotations.** The annotation is visible in the image arrays of the NeXus training files.
 - **Variable pixel size.** The pixel size varies between images.
 
+**Video (under 2 min):** https://youtu.be/G_wZRsL1PTc · **Slides:** [PDF](../docs/1.11_basement_membrane.pdf), [PPTX](../docs/1.11_basement_membrane.pptx) · **Project summary (2 pages):** [PDF](../docs/summaries/1.11_basement_membrane.pdf)
+
 ## Challenge
 
 Organisers: Charité and Humboldt University of Berlin. Detect and segment basement membranes at pixel level in TEM and SBF-SEM images of human lung tissue. Then quantify their thickness and continuity, identify interruptions and irregularities, and look for new morphological patterns. No official metric is defined. We report Dice and centreline precision/recall/F1 (35 nm tolerance) on held-out annotated images, and compare the morphometry from predicted and annotated masks.
@@ -155,4 +157,6 @@ Requirements: Python 3.10+, PyTorch with CUDA, `segmentation_models_pytorch`, `n
 | `unet_f2raw.pt` | 97.9 MB | TEM, CV fold 2 (ensemble member) |
 | `unet_f1rawsbf.pt` | 97.9 MB | SBF-SEM (fold 1 + top half of the annotated SBF-SEM slice) |
 
-Download: <Google Drive link — TBD>
+Download: [1.11.zip](https://drive.google.com/file/d/1cURULaBwKje6c0NyK4Ck6lbePnZYQJJH/view?usp=drive_link) (392 MB; a `README.md` inside describes every file).
+
+From this folder run `python download_weights.py`. It downloads the zip, checks the SHA-256 of every file and unpacks it into `work/runs/...`, where the scripts read the checkpoints. By hand: download the zip into this folder and run `unzip 1.11.zip`, or run `python download_weights.py`, which uses a local `1.11.zip` if one is present.

@@ -2,6 +2,8 @@
 
 We compute dense displacement, strain and confidence maps between a reference and a loaded SEM image of a deformed specimen. Our recommended pipeline does not run the slow per-subset integer search of conventional DIC. A fast dense optical flow (OpenCV DIS) initialises **all** IC-GN subsets at once, and the IC-GN refinement (affine subsets, ZNSSD, bicubic interpolation) runs batched on the GPU. A confidence map comes from back-warping correlation and forward–backward consistency. On the real 1634 N pair, this pipeline **agrees with conventional CPU DIC to 0.016 px (median)**, at ~0.3–0.5 s per megapixel. On synthetic smooth fields it matches CPU DIC accuracy (0.036 vs 0.034 px end-point error). We also trained a learned sub-pixel refiner (DIS + U-Net residual). Fused with the classical candidates by per-pixel image evidence, it is the most accurate method on synthetic *localised* deformation (shear bands, cracks): 0.063 px against 0.103 px for CPU DIC.
 
+**Video (under 2 min):** https://youtu.be/8HrnCTMWniM · **Slides:** [PDF](../docs/1.23_fast_dic.pdf), [PPTX](../docs/1.23_fast_dic.pptx) · **Project summary (2 pages):** [PDF](../docs/summaries/1.23_fast_dic.pdf)
+
 ## Challenge
 
 - Task: from reference and loaded microscope images of a mechanically loaded specimen, determine displacement and strain maps. Computation must be much faster than conventional digital image correlation, while keeping comparable accuracy (typically 0.01–0.05 px). Results should be ready before the next image is acquired.
@@ -137,4 +139,6 @@ The recommended pipeline (DIS + GPU IC-GN) needs **no trained weights**. Checkpo
 | `work/runs/1.23/refiner_app/refiner.pt` | 57.4 MB | appearance-augmented refiner |
 | `work/runs/1.23/raft_ft/raft.pt` | 21.1 MB | fine-tuned RAFT (negative result, optional) |
 
-Download: <Google Drive link — TBD>
+Download: [1.23.zip](https://drive.google.com/file/d/1LaB6ADsv9oEgyBuB_aChfJtklBBdaiFG/view?usp=sharing) (136 MB; a `README.md` inside describes every file).
+
+From this folder run `python download_weights.py`. It downloads the zip, checks the SHA-256 of every file and unpacks it into `work/runs/...`, where the scripts read the checkpoints. By hand: download the zip into this folder and run `unzip 1.23.zip`, or run `python download_weights.py`, which uses a local `1.23.zip` if one is present.

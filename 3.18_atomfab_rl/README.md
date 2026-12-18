@@ -2,6 +2,8 @@
 
 We steer Si dopants in graphene with a simulated electron beam into a target structure. The planner scores every legal beam command (site × dose) with Monte-Carlo rollouts of a model built only from the public observation. It uses no learned network. On a fresh evaluation seed (64 paired episodes per target, never used for tuning), it completes the **trimer in 0.891** and the **hexagon in 0.922** of episodes, at parity with the organisers' risk-weighted planner (0.922 / 0.906). It clearly beats the dose-aware (0.875 / 0.828), greedy (0.656 / 0.641), tabular-Q (0.500 / 0.000) and random baselines.
 
+**Video (under 2 min):** https://youtu.be/QOitaKCWq4c · **Slides:** [PDF](../docs/3.18_atomfab_rl.pdf), [PPTX](../docs/3.18_atomfab_rl.pptx) · **Project summary (2 pages):** [PDF](../docs/summaries/3.18_atomfab_rl.pdf)
+
 ## Challenge
 
 Build an agent that moves Si atoms in graphene with the electron beam into a target configuration of one's choice. It should avoid protected and sensitive sites, structural damage and excess beam exposure. Policies are compared against the baseline policies in AtomFab-Gym on structural accuracy, fabrication reliability (completion), beam exposure, action efficiency and damage.
@@ -80,7 +82,7 @@ Tuning seed (845319, 32 episodes; used only to choose settings):
 | File | Role |
 |---|---|
 | `rollout.py` | the rollout planner (`RolloutPolicy`) |
-| `run.py` | trains the starter's shaped tabular Q, runs the paired evaluation against all baselines, writes reports |
+| `run.py` | trains the starter's shaped tabular Q (or loads it with `--model-dir`; saves it with `--save-model`), runs the paired evaluation against all baselines, writes reports |
 | `results/report_<target>_<seed>.json` | full AtomFab-Gym evaluation reports |
 | `results/summary_<target>_<seed>.json` | per-controller summary (completion, accuracy, exposure, actions, damage, inference time) |
 | `results/final_*.txt` | console output of the final runs |
@@ -94,6 +96,7 @@ pip install -e work/repos/atomfab-gym          # Python 3.12, jax, jax-md
 python run.py trimer 64 20261216                # final evaluation (also: hexagon, double_ring)
 python run.py hexagon 64 20261216
 python run.py trimer 32 845319                  # tuning seed
+python run.py trimer 64 20261216 --model-dir work/runs/3.18/models   # use the saved Q-table instead of retraining
 ```
 
 Set `TERMINAL_DAMAGE = True` in `rollout.py` to reproduce the terminal-damage ablation.
@@ -102,4 +105,16 @@ Requirements: Python 3.12, `atomfab-gym` 0.6.3 with `jax` and `jax-md`, `numpy`,
 
 ## Model weights
 
-No trained weights are needed. The planner has no learned parameters, and the tabular-Q baseline is retrained by `run.py` (1536 steps) on every run.
+The rollout planner has no learned parameters. The only fitted object is the tabular-Q baseline (1536 steps, seed 17), saved per target in `work/runs/3.18/models/`:
+
+| File | Size | Content |
+|---|---|---|
+| `qtable_trimer.npz` | 107 KB | `states` (438 str: comma-joined Si sites, `Agent.state`), `q` (438 × n_actions float64, columns = AtomFab action ids) |
+| `qtable_hexagon.npz` | 397 KB | same, 811 states |
+| `qtable_<target>.json` | <1 KB | design, budgets, reward weights, training settings, state/action indexing |
+
+`python run.py <target> 64 20261216 --model-dir work/runs/3.18/models` loads the table instead of retraining; `--save-model <dir>` writes it. Retraining is deterministic: the saved tables are identical to fresh ones, and the loaded trimer table replays every episode of `results/report_trimer_20261216.json` exactly (completion 0.500 trimer, 0.000 hexagon).
+
+Download: [3.18.zip](https://drive.google.com/file/d/1kAdHrDhNdOyfaeLnvAGJZdEaODSl5aak/view?usp=drive_link) (0.5 MB; a `README.md` inside describes every file).
+
+From this folder run `python download_weights.py`. It downloads the zip, checks the SHA-256 of every file and unpacks it into `work/runs/...`, where the scripts read the saved models. By hand: download the zip into this folder and run `unzip 3.18.zip`, or run `python download_weights.py`, which uses a local `3.18.zip` if one is present.

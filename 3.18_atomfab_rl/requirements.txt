@@ -1,0 +1,6 @@
+# Challenge 3.18: Python 3.12. Pinned to the versions used for the reported results.
+numpy==2.5.5
+scipy==1.18.1
+
+# Also imported from organiser code added to the path at run time (cloned under work/repos/, see README):
+#   atomfab_gym

@@ -2,6 +2,8 @@
 
 We recover the full crystal structure (lattice, species, fractional coordinates) of a 2D material from one simulated STEM image and its chemical formula. A ResNet34 reads the lattice, atom count and structural prototype from the image. These predictions select a template structure from the training set among candidates with the same formula or the same anonymous stoichiometry. The template's species are then substituted and its atomic heights adapted to the new chemistry. On the 352-image test split, scored locally with the official StructureMatcher settings, the pipeline reaches a **match rate of 0.966, RMS 0.076 (normalised) and MAE(a) 0.141 Å**. The formula-only baseline reaches 0.645 / 0.107 / 0.458 Å. Both challenge targets (MAE(a) < 0.3 Å, RMS < 0.1) are met.
 
+**Video (under 2 min):** https://youtu.be/4cPFgqDCdxU · **Slides:** [PDF](../docs/2.8_structure_from_stem.pdf), [PPTX](../docs/2.8_structure_from_stem.pptx) · **Project summary (2 pages):** [PDF](../docs/summaries/2.8_structure_from_stem.pdf)
+
 ## Challenge
 
 - **Input:** 256x256 simulated STEM images of C2DB 2D materials, plus the chemical formula of each sample.
@@ -125,4 +127,6 @@ The final pipeline uses four ResNet34 checkpoints, written by `cnn.py --full` to
 
 `val_resnet34_s0.pt` (85.4 MB) is the 90%-train model used only for the validation ablation. `predict.py` consumes the cached per-model predictions (`pred_test_*.npy`) that `cnn.py` writes next to each checkpoint.
 
-Download: <Google Drive link — TBD>
+Download: [2.8.zip](https://drive.google.com/file/d/14_IVe94BLX_P7Xe0dImD7IvENI9yusyN/view?usp=drive_link) (428 MB; a `README.md` inside describes every file).
+
+From this folder run `python download_weights.py`. It downloads the zip, checks the SHA-256 of every file and unpacks it into `work/runs/...`, where the scripts read the checkpoints. By hand: download the zip into this folder and run `unzip 2.8.zip`, or run `python download_weights.py`, which uses a local `2.8.zip` if one is present.

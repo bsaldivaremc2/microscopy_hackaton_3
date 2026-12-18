@@ -4,6 +4,8 @@ An autonomous scan meets outliers. Some are new physics and some are measurement
 - **Single spectra:** novelty vs artifact AUC is 0.969–0.995 on held-out samples.
 - **Active loop:** follow-ups chosen by the classifier waste 61–67 % fewer measurements than chasing every outlier on two of the three BEPS samples. Artifact-triggered follow-ups drop from 4–14 to 0–0.2, and as many novel regions are found.
 
+**Video (under 2 min):** https://youtu.be/zmd42MrnDjU · **Slides:** [PDF](../docs/3.14_novelty_vs_qc.pdf), [PPTX](../docs/3.14_novelty_vs_qc.pptx)
+
 ## Challenge
 
 Organiser: Yongtao Liu (ORNL). In an autonomous microscopy loop, classify each incoming outlier as physically meaningful novelty or as noise/artifact, in a form that fits into an active-learning loop. No labels and no official metric are given. We report:

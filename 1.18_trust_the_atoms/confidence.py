@@ -1,14 +1,42 @@
 """Learned image confidence + official scoring.
 The confidence model (gradient boosting, predicts image F1 from trust features) is fit on ladder VALIDATION scenes
 only and frozen; then test-ladder and experimental predictions are written in the prediction-CSV contract and scored
-by the starter's evaluator (full coverage + selective 25/50/75/100 %, reliable yield)."""
-import json, subprocess, sys
+by the starter's evaluator (full coverage + selective 25/50/75/100 %, reliable yield).
+The fitted models are saved as plain arrays (no pickle) to RUNS/models/conf_<method>.npz and can be reloaded:
+python confidence.py                                     -> fit on validation, save models, score
+python confidence.py --model-dir work/runs/1.18/models   -> load the saved models, no fitting, score"""
+import argparse, json, os, subprocess, sys
 import numpy as np, pandas as pd
 from sklearn.ensemble import HistGradientBoostingRegressor
 import common as C
 
 FEAT = ["n_direct", "n_gauss", "agree_f1", "agree_err", "weak_frac", "conf_min", "conf_med", "conf_q10", "noise", "hmax"]
 PY = sys.executable
+
+
+def save_trees(m, path):
+    """Store a fitted HistGradientBoostingRegressor (numeric features, squared error) as its tree node tables."""
+    assert m.n_trees_per_iteration_ == 1 and m.is_categorical_ is None
+    np.savez(path, baseline=np.ravel(m._baseline_prediction), features=np.array(FEAT),
+             **{f"tree{i:04d}": p[0].nodes for i, p in enumerate(m._predictors)})
+
+
+class Trees:
+    """Loads save_trees output; predict() walks the trees exactly as sklearn does (x <= threshold -> left)."""
+    def __init__(self, path):
+        z = np.load(path, allow_pickle=False); assert list(z["features"]) == FEAT, path
+        self.base = float(z["baseline"][0]); self.trees = [z[k] for k in sorted(z.files) if k.startswith("tree")]
+
+    def predict(self, X):
+        X = np.asarray(X, np.float64); out = np.full(len(X), self.base); r = np.arange(len(X))
+        for t in self.trees:
+            i = np.zeros(len(X), np.int64)
+            for _ in range(int(t["depth"].max())):
+                x = X[r, t["feature_idx"][i]]
+                left = np.where(np.isnan(x), t["missing_go_to_left"][i] == 1, x <= t["num_threshold"][i])
+                i = np.where(t["is_leaf"][i] == 1, i, np.where(left, t["left"][i], t["right"][i]))
+            out += t["value"][i]
+        return out
 
 
 def write_csv(df, path, conf_col):
@@ -22,17 +50,21 @@ def write_csv(df, path, conf_col):
 
 
 def evaluate(data, csv, method, out):
-    subprocess.run([PY, "-m", "atoms_challenge.cli", "evaluate", "--data", f"{C.P}/{data}", "--predictions", csv, "--method", method, "--out", out],
+    ab = os.path.abspath                                    # the evaluator runs from the starter repo: pass absolute paths
+    subprocess.run([PY, "-m", "atoms_challenge.cli", "evaluate", "--data", ab(f"{C.P}/{data}"), "--predictions", ab(csv), "--method", method, "--out", ab(out)],
                    check=True, capture_output=True, cwd=C.R)
     return json.load(open(f"{out}/summary.json"))
 
 
 if __name__ == "__main__":
     V = pd.read_pickle("results/pred_ladder_validation.pkl"); T = pd.read_pickle("results/pred_ladder_test.pkl"); E = pd.read_pickle("results/pred_experimental_None.pkl")
-    models = {}
+    ap = argparse.ArgumentParser(); ap.add_argument("--model-dir", help="load saved confidence models from here instead of fitting")
+    load = ap.parse_args().model_dir; models = {}
     for meth in ("unet_enh", "unet_direct", "gaussian"):
+        if load: models[meth] = Trees(f"{load}/conf_{meth}.npz"); continue
         v = V[V.method == meth]
         models[meth] = HistGradientBoostingRegressor(max_iter=300, learning_rate=0.05, random_state=0).fit(v[FEAT], v.f1)
+        os.makedirs(f"{C.RUNS}/models", exist_ok=True); save_trees(models[meth], f"{C.RUNS}/models/conf_{meth}.npz")
     res = {}
     for name, df, data in (("ladder_test", T, "ladder"), ("experimental", E, "experimental")):
         df = df.copy(); df["learned_conf"] = np.nan

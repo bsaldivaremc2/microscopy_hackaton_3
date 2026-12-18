@@ -1,0 +1,5 @@
+# Challenge 1.24: Python 3.12. Pinned to the versions used for the reported results.
+igor2==0.5.17
+matplotlib==3.11.2
+numpy==2.5.5
+scipy==1.18.1

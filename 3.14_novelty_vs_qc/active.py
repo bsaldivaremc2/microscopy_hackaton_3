@@ -10,12 +10,15 @@ Policies (same budget, same grid order):
   clf_conf   - clf + re-measure readings that look like artifacts (recovers novelty hidden under a transient artifact)
                + report only spatially confirmed points
 Metrics: novel pixels measured, blobs found (>= 1 reported pixel inside a blob), wasted follow-ups (follow-up
-measurements on non-novel pixels), split by what triggered them (artifact vs false alarm on normal), precision of reports."""
-import sys, json, numpy as np
+measurements on non-novel pixels), split by what triggered them (artifact vs false alarm on normal), precision of reports.
+
+    python active.py [--save DIR]   # fit (default); --save also writes the classifiers and thresholds to DIR
+    python active.py --load DIR     # no fitting: classifiers and tau from DIR"""
+import os, sys, json, numpy as np
 from scipy import ndimage
 import bench as B
 from features import Ref, NAMES
-from passive import BEPS, DONOR, fit
+from passive import BEPS, DONOR, fit, model_io
 
 KNN = NAMES.index("knn"); NB = ((2, 0), (-2, 0), (0, 2), (0, -2))
 
@@ -23,9 +26,14 @@ KNN = NAMES.index("knn"); NB = ((2, 0), (-2, 0), (0, 2), (0, -2))
 FA = 0.02   # target false-alarm rate on normal pixels, used to set the novelty threshold
 
 
-def models():
+def models(argv=()):
     """Per test sample: classifier trained on the other samples, and the novelty threshold tau set by inner
-    leave-one-sample-out on those training samples only (FA false alarms on their normal pixels)."""
+    leave-one-sample-out on those training samples only (FA false alarms on their normal pixels).
+    For cAFM the classifier is trained on all three BEPS samples (all_beps)."""
+    model = model_io(argv); name = lambda t: "all_beps" if t not in BEPS else f"loso_{t}"
+    if "--load" in argv:
+        d = argv[argv.index("--load") + 1]; tau = json.load(open(f"{d}/tau.json"))
+        return {t: (model(name(t), None), tau[t]) for t in BEPS + ["artificial_defect_cAFM"]}
     z = np.load("results/passive_data.npz"); M = {}
     get = lambda n: [(z[f"{n}_{i}_X"], z[f"{n}_{i}_y"]) for i in range(3)]
     cat = lambda L: (np.concatenate([a for a, _ in L]), np.concatenate([b for _, b in L]))
@@ -33,7 +41,9 @@ def models():
         trn = [n for n in BEPS if n != test]; inner = []
         for v in trn:
             mi = fit(*cat([d for n in trn if n != v for d in get(n)])); Xv, yv = cat(get(v)); inner.append(mi.predict_proba(Xv[yv == 0])[:, 1])
-        M[test] = (fit(*cat([d for n in trn for d in get(n)])), float(np.quantile(np.concatenate(inner), 1 - FA)))
+        M[test] = (model(name(test), lambda: fit(*cat([d for n in trn for d in get(n)]))), float(np.quantile(np.concatenate(inner), 1 - FA)))
+    if "--save" in argv:
+        json.dump({t: m[1] for t, m in M.items()} | {"FA": FA}, open(f"{argv[argv.index('--save') + 1]}/tau.json", "w"), indent=1)
     return M
 
 
@@ -88,7 +98,7 @@ def episode(name, seed, policy, model, stride=6, ref_n=40):
 POL = ["grid", "chase_all", "gate_conf", "clf", "clf_conf"]
 
 if __name__ == "__main__":
-    M = models(); out = {}; seeds = range(10, 30)
+    M = models(sys.argv); out = {}; seeds = range(10, 30)
     for name in BEPS + ["artificial_defect_cAFM"]:
         for pol in POL:
             rs = [episode(name, s, pol, M[name], stride=6 if "cAFM" not in name else 4) for s in seeds]

@@ -2,6 +2,8 @@
 
 We build a closed-loop autofocus and autostigmation (AFAS) controller for SEM-FASTGym. The controller first acquires a 6-image "star" of probes (±2 lattice steps on each of focus, stigmator X and stigmator Y). From these 7 images it computes sharpness and astigmatism features, and gradient-boosted classifiers predict where the optimum is. The controller jumps there in one move, then certifies the result with a short local search on a robust sharpness measure (structure-tensor λmin). We ran the official harness with 5-fold cross-validation on unseen specimens. The controller reaches **0.943 exact success in 19.7 steps on average, against 0.900 in 33.0 steps for the strongest classical baseline (greedy hill climbing on the same sharpness measure)**: +4.3 points of success with 40 % fewer steps. The gain grows under tight step budgets.
 
+**Video (under 2 min):** https://youtu.be/Y29uNcf0DEc · **Slides:** [PDF](../docs/3.25_sem_autofocus.pdf), [PPTX](../docs/3.25_sem_autofocus.pptx)
+
 ## Challenge
 
 - Build closed-loop AFAS controllers that converge to the optimal focus and stigmation in as few steps as possible, across diverse specimens and magnifications. They are benchmarked on SEM-FASTGym, an offline simulator built from exhaustively sampled focus/stigmation volumes of 40 regions across 10 specimens (Hitachi SU7000).

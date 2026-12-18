@@ -1,0 +1,12 @@
+# Challenge 3.6: Python 3.12. Pinned to the versions used for the reported results.
+# PyTorch wheels with CUDA 12.8 (RTX 50xx); for CPU-only drop the next line.
+--extra-index-url https://download.pytorch.org/whl/cu128
+numpy==2.5.5
+scikit-image==0.26.0
+scipy==1.18.1
+segmentation_models_pytorch==0.6.0
+timm==1.0.32
+torch==2.11.0
+
+# Organiser packages: clone them under work/repos/ first (see README "Data" / "Reproduce")
+./work/repos/tem_sim/py   # temtwin, organiser simulator (github.com/cab-ucf/tem_sim); needs a Rust toolchain

@@ -2,7 +2,9 @@
 
 We reconstruct masked regions of SICM images with a per-pixel mean and standard deviation, and we simulate which scan lines to measure in the next frame of a time-lapse. The reconstruction model is a U-Net (ImageNet-pretrained ResNet34 encoder). It corrects a harmonic prefill of the gaps and is trained with a Gaussian CRPS loss on synthetic masks that include the organisers' `scar.py` damage types. We tested on 88 held-out SICM frames from unseen sessions, with the organisers' masks and metrics, averaged over 9 mask configurations. The U-Net beats biharmonic inpainting on accuracy (**NRMSE 0.0243 vs 0.0254, PSNR 37.13 vs 36.93 dB**) and clearly on uncertainty (**CRPS 0.0088 vs 0.0108, calibration error 0.086 vs 0.151**). For next-frame line selection, our uncertainty-guided strategy gives the lowest reconstruction error at every scan budget we tested (15, 25 and 50 % of rows).
 
-This folder shares its code base with `../1.27_trust_the_fill` (same model, training and prediction code). This README covers only challenge 1.2.
+The code in this folder is self-contained. A few files (server scoring, latent diffusion) are not used for this challenge; see the file table below.
+
+**Video (under 2 min):** https://youtu.be/wCAou4FCwEU · **Slides:** [PDF](../docs/1.2_fill_the_gaps.pdf), [PPTX](../docs/1.2_fill_the_gaps.pptx) · **Project summary (2 pages):** [PDF](../docs/summaries/1.2_fill_the_gaps.pdf)
 
 ## Challenge
 
@@ -19,7 +21,7 @@ This folder shares its code base with `../1.27_trust_the_fill` (same model, trai
 - Clean SICM images: Zenodo record 24306933 (access link with token on the organisers' [challenge page](https://github.com/KalininGroup/2026_ML_for_Microscopy/tree/main/1.%20Data%20Analysis%20%26%20Reconstruction/1.3_Fill%20the%20Gaps%3A%20Probabilistic%20Microscopy%20Inpainting%20and%20Scan%20Prediction)). The record has 592 uint16 TIFF/PNG files (588 unique, 200×300 or 256×256): time-lapse sessions with frames ~8 min apart, plus a numbered block without timing.
 - Starter kit (`scar.py`, `evaluate.py`): [KalininGroup/2026_ML_for_Microscopy](https://github.com/KalininGroup/2026_ML_for_Microscopy), folder `1. Data Analysis & Reconstruction/1.2_*/starter_kit`.
 - **Our test split:** sessions `2020-06-16` (44 frames, frame-to-frame correlation 0.99) and all `2022-*` sessions (44 frames) = 88 frames, never used for training. The remaining 500 frames are used for training (`data.is_sicm_test`).
-- Training also uses the masked AFM/PFM/KPFM/STEM images of challenge 1.27, in self-supervised form (hide visible pixels and learn on those).
+- Training also uses publicly released masked AFM/PFM/KPFM/STEM images from the organisers' repository (folder `1.27_*`), in self-supervised form (hide visible pixels and learn on those). No ground truth from them is used.
 - Nothing is redistributed in this repository.
 
 ## Approach
@@ -28,7 +30,7 @@ This folder shares its code base with `../1.27_trust_the_fill` (same model, trai
   - Input: harmonic prefill of the gaps (push-pull pyramid, then Laplace/Jacobi iterations), the mask, and the image with zeros in the gaps.
   - Network: `segmentation_models_pytorch` U-Net with an ImageNet-pretrained ResNet34 encoder. Outputs mean = prefill + correction and std = softplus.
   - Loss: Gaussian CRPS on hidden pixels.
-  - Training masks: 50 % from the organisers' `scar.py` samplers (random/regular rows, pixel runs, lakes, blobs, cuts), 50 % imitating the 1.27 mask kinds.
+  - Training masks: 50 % from the organisers' `scar.py` samplers (random/regular rows, pixel runs, lakes, blobs, cuts), 50 % generic shapes (full rows/columns, thin streaks, irregular holes, small disks, dropped pixels, cut-off edge).
   - 8 000 steps on 192² crops.
 - **Inference:** 4 flips (TTA). std² = mean predicted variance + variance across flips. The std is used as predicted, with no per-configuration recalibration on the test frames.
 - **Baseline:** biharmonic inpainting (`skimage`) with a std that grows with the distance to the nearest observed pixel (`baseline.py`).
@@ -46,7 +48,7 @@ This folder shares its code base with `../1.27_trust_the_fill` (same model, trai
 | Method | NRMSE | PSNR | SSIM | CRPS | Calib. error | Cov90 |
 |---|---|---|---|---|---|---|
 | Baseline: biharmonic | 0.0254 | 36.93 | **0.939** | 0.0108 | 0.151 | 0.946 |
-| U-Net, 1.27 masks only | 0.0427 | 33.80 | 0.862 | 0.0203 | 0.087 | 0.882 |
+| U-Net, generic masks only (no `scar.py`) | 0.0427 | 33.80 | 0.862 | 0.0203 | 0.087 | 0.882 |
 | **U-Net + 50 % `scar.py` masks (final)** | **0.0243** | **37.13** | 0.935 | **0.0088** | **0.086** | 0.913 |
 
 Effect of the skip pattern and amount (NRMSE / CRPS, from `results/eval12_unet_scar_summary.csv`):
@@ -80,7 +82,7 @@ Full tables: `results/eval12_*.csv` (per frame and summaries) and `results/scanp
 
 - At 15–25 % of rows, `uncert` has the lowest NRMSE, but the plain rotating regular grid has a slightly lower CRPS.
 - SSIM is marginally below biharmonic (0.935 vs 0.939), and coverage-90 is 0.913 (target 0.90).
-- Evaluated on SICM only for 1.2. SPM and STEM results are reported under challenge 1.27.
+- Evaluated on SICM only, the data provided for this challenge; AFM, PFM, KPFM and STEM were not tested here.
 - The line-selection study is a simulation on recorded frames, not a closed loop on an instrument. Session frames are ~8 min apart, so cells move between frames.
 
 ## Reproduce
@@ -90,7 +92,7 @@ Run all commands from this folder. `work/` (create it, or symlink it, next to th
 | Path | Content | Used by |
 |---|---|---|
 | `work/data/1.2_fill_the_gaps/Images/Images/` | SICM frames (Zenodo 24306933) | `data.py` |
-| `work/data/1.27_trust_the_fill/` | 1.27 masked images (`<dataset>.npz` + manifest), used for self-supervised training | `data.py` |
+| `work/data/1.27_trust_the_fill/` | extra masked AFM/PFM/KPFM/STEM images (`<dataset>.npz` + manifest), used for self-supervised training | `data.py` |
 | `work/repos/2026_ML_for_Microscopy/` | organisers' repo; `eval12.py` uses `1.2_.../starter_kit` (`scar.py`, `evaluate.py`) | `eval12.py`, `train.py --p_scar`, `scanpred.py` |
 | `work/runs/1.27/<run>/` | `model.pt` + `config.json` | `train.py`, `predict.py`, `eval12.py`, `scanpred.py` |
 | `work/weights/` | `TORCH_HOME` / `HF_HOME` cache (ImageNet ResNet34) | `model.py` |
@@ -103,7 +105,7 @@ Run all commands from this folder. `work/` (create it, or symlink it, next to th
 | `baseline.py` | biharmonic baseline with distance-based std |
 | `eval12.py` | 1.2 benchmark: held-out sessions, `scar.py` masks, `evaluate.py` metrics, model vs biharmonic |
 | `scanpred.py` | next-frame line-selection simulation |
-| other files | 1.27-specific (server scoring, latent diffusion); see `../1.27_trust_the_fill` |
+| other files | not used for this challenge (server scoring, latent diffusion) |
 
 ```bash
 python train.py --prefill harmonic --steps 8000 --sicm_holdout --p_scar 0.5 --out work/runs/1.27/r34h_sicmho_scar_s0
@@ -120,4 +122,6 @@ Requirements: Python 3.10+, PyTorch with CUDA, `segmentation_models_pytorch`, nu
 |---|---|---|
 | `work/runs/1.27/r34h_sicmho_scar_s0/{model.pt,config.json}` | 97.9 MB | final 1.2 model (trained without the test sessions) |
 
-Download: <Google Drive link — TBD>
+Download: [1.2.zip](https://drive.google.com/file/d/1q3tivZaQWTBXimqO7uzsLriqknMTT6m_/view?usp=drive_link) (98 MB; a `README.md` inside describes every file).
+
+From this folder run `python download_weights.py`. It downloads the zip, checks the SHA-256 of every file and unpacks it into `work/runs/...`, where the scripts read the checkpoints. By hand: download the zip into this folder and run `unzip 1.2.zip`, or run `python download_weights.py`, which uses a local `1.2.zip` if one is present.

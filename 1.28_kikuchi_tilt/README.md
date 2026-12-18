@@ -7,6 +7,8 @@ From a single FluCam Kikuchi pattern we locate the bright beam disc and the Kiku
 
 Patterns whose bands are hidden by the HAADF detector are flagged automatically.
 
+**Video (under 2 min):** https://youtu.be/SjkivSHx0Yg · **Slides:** [PDF](../docs/1.28_kikuchi_tilt.pdf), [PPTX](../docs/1.28_kikuchi_tilt.pptx) · **Project summary (2 pages):** [PDF](../docs/summaries/1.28_kikuchi_tilt.pdf)
+
 ## Challenge
 
 Purdue University. Take a Kikuchi pattern recorded at an unknown tilt; identify the bands and the pole; report how far and in which direction to tilt (α, β) to reach the zone axis, with uncertainty, evaluated against the known tilts.
@@ -73,17 +75,29 @@ Leave-one-tilt-out on the 15 reliable known patterns. The baseline always predic
 | `common.py` | loads known and unknown patterns from `work/data/1.28_kikuchi/raw/Hackathon Files/` |
 | `pole.py` | disc and pole detection |
 | `detect.py` | runs the detection on all patterns → `results/poles.csv` |
-| `fit.py` | tilt model, leave-one-tilt-out, bootstrap, unknowns |
+| `fit.py` | tilt model, leave-one-tilt-out, bootstrap, unknowns; `--save-model` writes the calibration, `--model-dir` predicts from it without fitting |
 | `figures.py` | evaluation figure |
 
 ```bash
 # extract the Zenodo "Hackathon Files.zip" into work/data/1.28_kikuchi/raw/
 python detect.py                 # disc + pole for every pattern -> results/poles.csv
 python fit.py && python figures.py
+python fit.py --save-model work/runs/1.28/models                       # also save the calibration
+python fit.py --model-dir work/runs/1.28/models --tif new_pattern.tif  # inference only, no refit
 ```
 
 Requirements: Python 3.10+, numpy, scipy, pandas, tifffile, matplotlib.
 
 ## Model weights
 
-None: no trained network. The calibration is fitted from the known patterns in `fit.py`.
+No trained network. The fitted state is the calibration, saved in `work/runs/1.28/models/`:
+
+| File | Size | Content |
+|---|---|---|
+| `calibration.json` | 1.3 KB | `M` (2×2, px/°) and zone axis (α0, β0, °) at full precision, bootstrap SD, per-axis uncertainty (leave-one-tilt-out RMSE 0.74° / 0.44°), reliability threshold (residual ≤ 10 px), offset convention, the 15 patterns it was fitted on and their tilt range |
+
+`python fit.py --model-dir work/runs/1.28/models` predicts the unknowns of `results/poles.csv` from it (or `--tif F ...` runs `pole.py` on new patterns first; `--out` writes a CSV). The loaded calibration reproduces `results/unknown.csv` exactly.
+
+Download: [1.28.zip](https://drive.google.com/file/d/1T23H0xiql7AmDqgaEMLTons1VHvWVexA/view?usp=drive_link) (2 KB; a `README.md` inside describes every file).
+
+From this folder run `python download_weights.py`. It downloads the zip, checks the SHA-256 of every file and unpacks it into `work/runs/...`, where the scripts read the saved models. By hand: download the zip into this folder and run `unzip 1.28.zip`, or run `python download_weights.py`, which uses a local `1.28.zip` if one is present.

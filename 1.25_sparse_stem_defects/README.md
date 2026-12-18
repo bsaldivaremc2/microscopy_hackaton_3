@@ -2,6 +2,8 @@
 
 Can single-atom point defects be found directly from sparsely sampled STEM pixels, or must the image be reconstructed first, and what is the minimum sampling budget? We compare five pipelines built on the same U-Net on 107 annotated WSe2 HAADF images, with a fixed image-level split, predefined random sampling masks and one-to-one matching. A reconstruction network followed by a detector fine-tuned on reconstructions (`recon+det_ft`) reaches **F1 0.76 at 20 % of pixels (localisation 0.57 px) vs 0.51 for the reconstruct-then-detect baseline from the brief** (`recon+det`), and 0.86 vs 0.71 at 30 %. A reconstruction-free detector with a fixed interpolation channel (`direct+pp`) is competitive from 30 % upward and is the best detector on full images (F1 0.975).
 
+**Video (under 2 min):** https://youtu.be/VnvGCrAy3ZQ · **Slides:** [PDF](../docs/1.25_sparse_stem_defects.pdf), [PPTX](../docs/1.25_sparse_stem_defects.pptx) · **Project summary (2 pages):** [PDF](../docs/summaries/1.25_sparse_stem_defects.pdf)
+
 ## Challenge
 
 Detect point defects in STEM images acquired with sparse (sub-sampled) scanning, either directly from the sparse measurements or after reconstruction, and determine the sampling fraction needed for reliable detection. No official split, masks or scorer are provided, so we defined them (below). Metric: precision / recall / F1 of defect positions with one-to-one Hungarian matching within 3 px, mean localisation error of matched defects, and GPU time per 1024x1024 image.
@@ -67,15 +69,16 @@ Test set (17 images, about 2600 defects), our scorer (`evaluate.py`). F1, with l
 |---|---|
 | `common.py` | Data loading, image-level split, predefined masks, peak finding, Hungarian matching |
 | `train.py` | Trains one U-Net per mode: `direct`, `directpp`, `recon`, `det`, `detft` |
+| `prefill.py` | Fixed push-pull interpolation (`push_pull_fill`) used by `direct+pp` and `interp+det` |
 | `evaluate.py` | Runs the five pipelines on validation (threshold) and test; writes `results/eval_test.json` |
 
 `work/` (relative to the directory you run from) holds downloaded data and checkpoints:
 
 - `work/data/1.25_sparse/hf/atomic_defects/WSe2/{image,bbox}/` — EMSeek WSe2 images (`<id>.png`) and YOLO boxes (`<id>.txt`).
 - `work/runs/1.25/` — checkpoints written by `train.py` and read by `evaluate.py`.
-- `work/weights/` — cache for the ImageNet encoder weights (set by `model.py`).
+- `work/weights/` — cache for the ImageNet encoder weights (set by `prefill.py`).
 
-`push_pull_fill` is imported from `model.py` in [`../1.2_fill_the_gaps`](../1.2_fill_the_gaps/model.py); the scripts add that folder to `sys.path` themselves, so it must sit next to this one (as in this repo).
+`push_pull_fill` (fixed push-pull interpolation) is in `prefill.py` in this folder.
 
 ```bash
 cd 1.25_sparse_stem_defects
@@ -102,4 +105,6 @@ Requirements: Python 3, PyTorch with CUDA, `segmentation_models_pytorch`, numpy,
 | `det.pt` | 97.9 MB | `interp+det`, `recon+det` |
 | `detft.pt` | 97.9 MB | `recon+det_ft` |
 
-Download: <Google Drive link — TBD>
+Download: [1.25.zip](https://drive.google.com/file/d/1OaGHEarPZWjwY53WMSoVAnPPtze6Dn8_/view?usp=drive_link) (489 MB; a `README.md` inside describes every file).
+
+From this folder run `python download_weights.py`. It downloads the zip, checks the SHA-256 of every file and unpacks it into `work/runs/...`, where the scripts read the checkpoints. By hand: download the zip into this folder and run `unzip 1.25.zip`, or run `python download_weights.py`, which uses a local `1.25.zip` if one is present.

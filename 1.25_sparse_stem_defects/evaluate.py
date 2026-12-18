@@ -6,9 +6,8 @@ every pipeline:
 Detection threshold per pipeline and fraction is chosen on the 15 validation images (max F1). Reports precision,
 recall, F1 (match radius 3 px, Hungarian), localisation error, GPU time per 1024^2 image, and reconstruction PSNR."""
 import json, os, sys, time
-sys.path.append(os.path.dirname(os.path.abspath(__file__)) + "/../1.2_fill_the_gaps")
 import numpy as np, torch
-from model import push_pull_fill
+from prefill import push_pull_fill
 import common as C, train as T
 
 dev = "cuda"

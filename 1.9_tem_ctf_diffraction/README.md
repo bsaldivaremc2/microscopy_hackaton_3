@@ -2,6 +2,8 @@
 
 We measure CTF parameters (defocus, two-fold astigmatism and its axis) from 60 TEM images. We also identify the specimen and lattice parameter in 32 diffraction patterns. Both parts are solved with ResNet18 models trained on labelled simulations from the organisers' own TEM-view digital twin. The organisers hold the case truth, so we score on held-out twin simulations with the official per-case score. On these, **CTF scores 97.6 against 84.1 for TEM-view's reference `fit_ctf_image`**, and **diffraction scores 100 against 87.7 for a rule-based indexer that measures a**.
 
+**Video (under 2 min):** https://youtu.be/z5MJeeLrUYM · **Slides:** [PDF](../docs/1.9_tem_ctf_diffraction.pdf), [PPTX](../docs/1.9_tem_ctf_diffraction.pptx) · **Project summary (2 pages):** [PDF](../docs/summaries/1.9_tem_ctf_diffraction.pdf)
+
 ## Challenge
 
 - Kit `Advanced-EM/TEM-view-hackathon-2026`, challenge `03-analysis-ground-truth`, using the TEM-view simulator at pinned commit `54f8bba`.
@@ -114,4 +116,6 @@ Requirements: Python 3, PyTorch, timm, numpy, scipy, Node 24 for the headless TE
 
 Place them in `work/runs/1.9/`.
 
-Download: <Google Drive link — TBD>
+Download: [1.9.zip](https://drive.google.com/file/d/12FB8D-uU6UD1oAG-6bBlSt4FnqH6Jn7a/view?usp=drive_link) (134 MB; a `README.md` inside describes every file).
+
+From this folder run `python download_weights.py`. It downloads the zip, checks the SHA-256 of every file and unpacks it into `work/runs/...`, where the scripts read the checkpoints. By hand: download the zip into this folder and run `unzip 1.9.zip`, or run `python download_weights.py`, which uses a local `1.9.zip` if one is present.

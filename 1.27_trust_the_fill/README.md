@@ -2,6 +2,8 @@
 
 We fill the missing pixels of real AFM, PFM, KPFM and HAADF-STEM images and predict a per-pixel standard deviation. The final method is an ensemble of three U-Nets (ImageNet-pretrained ResNet34 encoder). Each network corrects a harmonic (Laplace) prefill of the holes and outputs a mean and a std, trained with a Gaussian CRPS loss. Training uses no ground truth from the challenge: clean SICM frames with synthetic masks, plus self-supervised tasks built on the masked challenge images themselves. On the organisers' scoring server the ensemble reaches a **mean CRPS of 0.0313, against 0.0469 for biharmonic inpainting with a calibrated distance-based std (33 % lower)**. We also trained a latent-diffusion inpainter (frozen FLUX VAE). It scores 0.0341 but gives more realistic, textured fills.
 
+**Video (under 2 min):** https://youtu.be/LQAlY3p9n_Q · **Slides:** [PDF](../docs/1.27_trust_the_fill.pdf), [PPTX](../docs/1.27_trust_the_fill.pptx) · **Project summary (2 pages):** [PDF](../docs/summaries/1.27_trust_the_fill.pdf)
+
 ## Challenge
 
 - Organiser: Aditya Raghavan (UTK). Input: 122 single-channel 256×256 images in five datasets (AFM height 21, PFM amplitude 21, topography 51, KPFM 10, HAADF-STEM 19), each with one of six kinds of missing data.
@@ -12,7 +14,7 @@ We fill the missing pixels of real AFM, PFM, KPFM and HAADF-STEM images and pred
 
 - **1.27 images:** downloaded from the organisers' scoring server with `scoring_client.get_data` from the challenge repository ([KalininGroup/2026_ML_for_Microscopy](https://github.com/KalininGroup/2026_ML_for_Microscopy), folder `1. Data Analysis & Reconstruction/1.27_*`). Each dataset comes as `<name>.npz` (`<id>__masked` with NaN holes, `<id>__mask`) plus `<name>_manifest.json` (mask kind, missing fraction).
 - Mask kinds (measured): `scan_lines` (128 random full rows, 50 %), `random_lines` (full rows, full columns and thin diagonal streaks, ~7.5 %), `lakes` (4–8 irregular holes, 2–8 %), `blobs` (30–45 small disks, 2 %), `dropped_pixels` (random pixels, 30 %), `cutoff` (last 77 rows missing, i.e. extrapolation, 30 %).
-- **Extra training images:** the clean SICM frames of challenge 1.2 (Zenodo record 24306933, 588 unique frames). Our 1.2 test sessions (`2020-06-16`, `2022-*`) are excluded only from the 1.2 model; the 1.27 models use all frames.
+- **Extra training images:** publicly released clean SICM frames (Zenodo record 24306933, 588 unique frames), with synthetic holes. All frames are used.
 - Nothing is redistributed in this repository.
 
 ## Approach
@@ -85,8 +87,8 @@ Run all commands from this folder. `work/` (create it, or symlink it, next to th
 | Path | Content | Used by |
 |---|---|---|
 | `work/data/1.27_trust_the_fill/` | `<dataset>.npz` + `<dataset>_manifest.json` from the scoring server | `data.py` (all 1.27 scripts) |
-| `work/data/1.2_fill_the_gaps/Images/Images/` | 1.2 SICM frames (Zenodo 24306933) | `data.py` (training) |
-| `work/repos/2026_ML_for_Microscopy/` | organisers' repo: 1.27 `scoring_client.py`, 1.2 `starter_kit` (`scar.py`, `evaluate.py`) | `score.py`, `train.py --p_scar`, `train_ldm.py`, `eval12.py` |
+| `work/data/1.2_fill_the_gaps/Images/Images/` | extra clean SICM frames (Zenodo 24306933) | `data.py` (training) |
+| `work/repos/2026_ML_for_Microscopy/` | organisers' repo: `scoring_client.py` and SICM mask/metric tools (`scar.py`, `evaluate.py`) | `score.py`, `train.py --p_scar`, `train_ldm.py`, `eval12.py` |
 | `work/runs/1.27/<run>/` | `model.pt` + `config.json` (U-Net checkpoints) | `train.py`, `predict.py` |
 | `work/runs/ldm/<run>/` | `ema.pt` + `config.json` (LDM checkpoints) | `train_ldm.py`, `predict_ldm.py` |
 | `work/weights/` | `TORCH_HOME` / `HF_HOME` cache (ImageNet ResNet34, FLUX VAE) | `model.py`, `ldm.py` |
@@ -105,7 +107,7 @@ Run all commands from this folder. `work/` (create it, or symlink it, next to th
 | `vae_check.py` | VAE reconstruction check (SD, SDXL, FLUX) |
 | `ldm.py`, `train_ldm.py`, `predict_ldm.py` | latent-diffusion inpainter: model, training, sampling/submission |
 | `periodic.py` | Fourier fill for STEM (tried, not adopted) |
-| `eval12.py`, `scanpred.py` | challenge 1.2 benchmark and line selection (see `../1.2_fill_the_gaps`) |
+| `eval12.py`, `scanpred.py` | SICM benchmark and line selection; not used for this challenge |
 
 ```bash
 python baseline.py --submit                                                # baseline on the server
@@ -132,4 +134,6 @@ Requirements: Python 3.10+, PyTorch with CUDA, `segmentation_models_pytorch`, `d
 
 `config.json` holds the held-out image ids used for calibration. The ImageNet encoder and the FLUX VAE are downloaded automatically from their public sources.
 
-Download: <Google Drive link — TBD>
+Download: [1.27.zip](https://drive.google.com/file/d/1RWMO9FW1itpqI1mnLnavqv8Xfy2Y_FVl/view?usp=drive_link) (680 MB; a `README.md` inside describes every file).
+
+From this folder run `python download_weights.py`. It downloads the zip, checks the SHA-256 of every file and unpacks it into `work/runs/...`, where the scripts read the checkpoints. By hand: download the zip into this folder and run `unzip 1.27.zip`, or run `python download_weights.py`, which uses a local `1.27.zip` if one is present.

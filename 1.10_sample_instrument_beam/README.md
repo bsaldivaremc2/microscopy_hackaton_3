@@ -2,6 +2,8 @@
 
 Each case is a short TEM image series with a change in it, and the task is to decide whether the change comes from the sample, the instrument or the electron beam. Beam damage is decided by an explainable rule derived from the twin's damage physics (specimen, kV, dose rate). Sample vs instrument is decided by a gradient-boosting classifier on physically meaningful features, trained only on series we simulated with the organisers' TEM-view twin. On the 30 labelled dev cases, which the classifier never sees, the official scorer gives **86.0 against 51.2 for the public baseline** (all cases 89.8, contested specimens 82.2).
 
+**Video (under 2 min):** https://youtu.be/MXxSt4FKjow · **Slides:** [PDF](../docs/1.10_sample_instrument_beam.pdf), [PPTX](../docs/1.10_sample_instrument_beam.pptx) · **Project summary (2 pages):** [PDF](../docs/summaries/1.10_sample_instrument_beam.pdf)
+
 ## Challenge
 
 - Kit `Advanced-EM/TEM-view-hackathon-2026`, challenge `05-sample-instrument-beam`.
@@ -101,8 +103,9 @@ Files in `results/`:
 | `gen.py` | Labelled twin series (`gen.py <start> <n> <seed>`) |
 | `features.py` | Physics features |
 | `build.py` | Feature tables → `results/feat_synth.parquet`, `results/feat_cases.parquet` |
-| `train.py` | Synthetic CV and dev evaluation (GBM trained on twin series only) → `results/train_eval.json` |
-| `predict.py` | Final model (twin + dev, 5 seeds) and artifact-kind model → `results/predictions.csv`, `results/predictions_detail.csv` |
+| `train.py` | Synthetic CV and dev evaluation (GBM trained on twin series only) → `results/train_eval.json`; `--save-models DIR` / `--model-dir DIR` |
+| `predict.py` | Final model (twin + dev, 5 seeds) and artifact-kind model → `results/predictions.csv`, `results/predictions_detail.csv`; `--save-models DIR` / `--model-dir DIR` |
+| `hgb_io.py` | Saves a fitted gradient-boosting model as plain arrays (`.npz`, no pickle) and predicts from them |
 
 `work/` (not in the repo) holds the cloned organiser repositories and the simulations:
 
@@ -115,12 +118,33 @@ Run order (inside this folder):
 ```bash
 for k in 0 1 2 3 4 5; do python gen.py $((k*700)) 700 $((10+k)) & done; wait   # 4200 series
 python build.py                      # feature tables
-python train.py                      # CV + dev score
-python predict.py                    # final predictions
+python train.py --save-models work/runs/1.10/models     # CV + dev score (flag optional: saves the model)
+python predict.py --save-models work/runs/1.10/models   # final predictions
 ```
 
 Requirements: Python 3, numpy, scipy, pandas, pyarrow, scikit-learn, joblib, Node for the headless TEM-view. No GPU is needed.
 
 ## Model weights
 
-No trained weights are needed. The gradient-boosting models train in seconds from the feature tables, and `predict.py` retrains them on every run.
+No neural network is involved. The fitted gradient-boosting models behind the reported numbers are saved in `work/runs/1.10/models/` by `train.py` and `predict.py` with `--save-models work/runs/1.10/models`. scikit-learn has no non-pickle format, so `hgb_io.py` stores each model's trees as plain arrays in an `.npz` (loaded with `allow_pickle=False`) and predicts from them directly.
+
+| File | Size | Contents |
+|---|---|---|
+| `twin_only.npz` | 816 KB | Sample vs instrument, trained on the 4200 twin series only (`train.py`); gives the dev score 86.0 |
+| `final_seed0.npz` … `final_seed4.npz` | 613 KB each | Final test models: twin series + 20 dev cases (weight 20), seeds 0–4, probabilities averaged (`predict.py`) |
+| `kind.npz` | 2.3 MB | Artifact kind (focus, astig, drift, detector) for instrument calls (`predict.py`) |
+| `features.json` | 1 KB | Feature column order (plus specimen one-hot), seeds, threshold 0.5 |
+| `feat_cases.parquet` | 46 KB | Physics features of the 90 cases (copy of `results/feat_cases.parquet` from `build.py`), the only input inference needs |
+
+Inference without refitting (uses `results/feat_cases.parquet` if present, otherwise the copy in the models folder):
+
+```bash
+python train.py --model-dir work/runs/1.10/models     # dev score of the twin-only model (no CV)
+python predict.py --model-dir work/runs/1.10/models   # results/predictions.csv, results/predictions_detail.csv
+```
+
+The loaded models reproduce the dev score (89.8 / 82.2 / 86.0) and the test predictions of the fitted ones exactly.
+
+Download: [1.10.zip](https://drive.google.com/file/d/1VzRATabcVcWGr5HqQ2qgaQ-4mX5C4bFK/view?usp=drive_link) (6.4 MB; a `README.md` inside describes every file).
+
+From this folder run `python download_weights.py`. It downloads the zip, checks the SHA-256 of every file and unpacks it into `work/runs/...`, where the scripts read the saved models. By hand: download the zip into this folder and run `unzip 1.10.zip`, or run `python download_weights.py`, which uses a local `1.10.zip` if one is present.

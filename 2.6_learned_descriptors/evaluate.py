@@ -3,8 +3,11 @@
 the parameter whose library descriptor is nearest (statistical distance for histograms, standardised Euclidean for
 correlations). Scenario A: NN model, w0 in 0..1.2. Scenario B ("new situation"): NN + NNN, w0 x w1 grid.
 Also a separation ratio: mean distance between library entries of adjacent parameters / mean distance of a test
-image to its own library entry (> 1 means neighbouring parameters are distinguishable)."""
-import json, itertools, numpy as np
+image to its own library entry (> 1 means neighbouring parameters are distinguishable).
+python evaluate.py [--save-model work/runs/2.6/models]   fit + evaluate (optionally save the fitted state per scenario)
+python evaluate.py --model-dir work/runs/2.6/models [--out F]   load codebooks, merge groups and library descriptors; no
+    library simulation or fitting, only the test images are simulated and identified"""
+import argparse, json, itertools, os, numpy as np
 import sim, desc
 
 DESCS = ["physics_true", "physics_img", "kmeans_pix", "ours_codebook", "ours_corr", "ours_cross", "ours_3x3", "ours_3x3_learned"]
@@ -32,24 +35,34 @@ def group_purity(groups):
     return dict(pure_frac=float(pure), split_classes_frac=float(split), n_true_classes=len(set(cls.values())))
 
 
-def run(params, tag):
+def run(params, tag, model_dir=None, save_dir=None):
     def imgs(par, seeds):
         out = []
         for s in seeds:
             lat = sim.lattice(w0=par[0], w1=par[1], seed=s); out.append((sim.render(lat, seed=s + 7), lat))
         return out
-    lib = {p: imgs(p, range(1000 + 10 * k, 1000 + 10 * k + L)) for k, p in enumerate(params)}
+    f = f"{model_dir or save_dir}/descriptors_{tag}.npz"
     test = {p: imgs(p, range(5000 + 10 * k, 5000 + 10 * k + NT)) for k, p in enumerate(params)}
-    cb = desc.Codebooks([im for v in lib.values() for im, _ in v])
+    if model_dir:      # fitted state from disk: k-means codebooks, merge groups, library mean descriptors
+        z = np.load(f); assert np.array_equal(z["params"], np.array(params)), "model was saved for another parameter grid"
+        cb = desc.Codebooks.from_state(z); groups = z["merge_groups"]
+    else:
+        lib = {p: imgs(p, range(1000 + 10 * k, 1000 + 10 * k + L)) for k, p in enumerate(params)}
+        cb = desc.Codebooks([im for v in lib.values() for im, _ in v])
     D = lambda pairs: [cb.all(im, lat) for im, lat in pairs]
-    libD = {p: D(v) for p, v in lib.items()}; testD = {p: D(v) for p, v in test.items()}
-    groups = desc.learn_merge([d["ours_3x3"] for v in libD.values() for d in v], n_sites=46 * 46)
+    testD = {p: D(v) for p, v in test.items()}; libD = {} if model_dir else {p: D(v) for p, v in lib.items()}
+    if not model_dir: groups = desc.learn_merge([d["ours_3x3"] for v in libD.values() for d in v], n_sites=46 * 46)
     for dd in list(libD.values()) + list(testD.values()):
         for d in dd: d["ours_3x3_learned"] = desc.apply_merge(d["ours_3x3"], groups)
+    if model_dir: LIB = {name: dict(zip(params, z["lib_" + name])) for name in DESCS}
+    else: LIB = {name: {p: np.mean([d[name] for d in libD[p]], 0) for p in params} for name in DESCS}
+    if save_dir:
+        os.makedirs(save_dir, exist_ok=True)
+        np.savez(f, params=np.array(params), merge_groups=groups, **cb.state(), **{"lib_" + n: np.array([LIB[n][p] for p in params]) for n in DESCS})
     res = {"_learned_groups": int(groups.max()), "_group_purity": group_purity(groups)}
     print(tag, "learned groups:", groups.max(), "purity vs true symmetry classes:", res["_group_purity"])
     for name in DESCS:
-        M = {p: np.mean([d[name] for d in libD[p]], 0) for p in params}
+        M = LIB[name]
         if name == "ours_corr":
             sc = np.std(np.array(list(M.values())), 0) + 1e-9; dist = lambda a, b: np.linalg.norm((a - b) / sc)
         else: dist = sdist
@@ -80,5 +93,18 @@ def run(params, tag):
 if __name__ == "__main__":
     A = [(round(w, 2), 0.0) for w in np.linspace(0, 1.2, 13)]
     B = [(w0, w1) for w0 in (0.3, 0.6, 0.9) for w1 in (-0.3, -0.15, 0.0, 0.15, 0.3)]
-    out = {"A_nn": run(A, "A"), "B_nnn": run(B, "B")}
-    json.dump(out, open("results/eval.json", "w"), indent=1)
+    ap = argparse.ArgumentParser(); ap.add_argument("--model-dir", help="load the fitted state from <dir>/descriptors_{A,B}.npz instead of fitting")
+    ap.add_argument("--save-model", help="save the fitted state to <dir>/descriptors_{A,B}.npz + meta.json"); ap.add_argument("--out", default="results/eval.json")
+    a = ap.parse_args()
+    out = {"A_nn": run(A, "A", a.model_dir, a.save_model), "B_nnn": run(B, "B", a.model_dir, a.save_model)}
+    json.dump(out, open(a.out, "w"), indent=1)
+    if a.save_model:
+        json.dump(dict(merge_z=float(os.environ.get("MERGE_Z", 1.2)), library_images_per_value=L, library_seeds="1000 + 10*k + i (k = parameter index), render seed + 7",
+                       test_seeds="5000 + 10*k + i", lattice=dict(n=48, x=0.45, sweeps=300), n_sites=46 * 46, descriptors=DESCS,
+                       files={"descriptors_A.npz": "scenario A (NN), params = (w0, w1) rows", "descriptors_B.npz": "scenario B (NN + NNN)"},
+                       arrays=dict(params="parameter grid (w0, w1), row order of every lib_* array", merge_groups="512 ints: learned group of each 3x3 pattern code (bit k = site SQ3[k]); 0 = never seen",
+                                   pix_scaler_mean="StandardScaler mean of the 24x24 px windows (notebook k-means baseline)", pix_scaler_scale="its scale",
+                                   pix_kmeans_centers="12 k-means centres on scaled pixel windows", site_kmeans_centers="32 k-means centres on 5x5 site neighbourhoods",
+                                   lib_NAME="library mean descriptor per parameter value (nearest-library identification)"),
+                       distance="statistical distance arccos(sum sqrt(p q)) for histograms; ours_corr: Euclidean scaled by the std of its lib rows"),
+                  open(f"{a.save_model}/meta.json", "w"), indent=1)

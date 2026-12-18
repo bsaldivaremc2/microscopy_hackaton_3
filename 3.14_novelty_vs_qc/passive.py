@@ -1,6 +1,9 @@
 """Single-measurement triage: normal / physical novelty / artifact, leave-one-dataset-out over the three BEPS samples.
-Also a type-holdout run (some generator types never seen in training) and the cAFM real defect."""
-import sys, json, numpy as np, lightgbm as lgb
+Also a type-holdout run (some generator types never seen in training) and the cAFM real defect.
+
+    python passive.py [--save DIR]   # fit (default); --save also writes every fitted model to DIR
+    python passive.py --load DIR     # no fitting: use the models saved in DIR (LightGBM text files)"""
+import os, sys, json, numpy as np, lightgbm as lgb
 from sklearn.metrics import roc_auc_score, f1_score
 import bench as B
 from features import Ref, NAMES
@@ -30,6 +33,24 @@ def fit(X, y):
     return lgb.LGBMClassifier(n_estimators=300, learning_rate=.05, num_leaves=15, min_child_samples=10, class_weight="balanced", verbose=-1).fit(X, y)
 
 
+class Saved:
+    """A LightGBM model saved with save_model(); predict_proba as the sklearn wrapper (classes 0/1/2)."""
+    def __init__(self, path): self.booster = lgb.Booster(model_file=path)
+    def predict_proba(self, X): return self.booster.predict(np.asarray(X, float))
+
+
+def model_io(argv):
+    """-> get(name, fit_fn): fit_fn() by default (saved to DIR with --save), or the model saved in DIR with --load."""
+    mode = next((a for a in ("--save", "--load") if a in argv), None); d = argv[argv.index(mode) + 1] if mode else None
+    if mode == "--save": os.makedirs(d, exist_ok=True)
+    def get(name, fit_fn):
+        if mode == "--load": return Saved(f"{d}/{name}.txt")
+        m = fit_fn()
+        if mode == "--save": m.booster_.save_model(f"{d}/{name}.txt")
+        return m
+    return get
+
+
 def report(m, X, y, k):
     pv = m.predict_proba(X[y == 3]); var = {"pred_novelty": float((pv.argmax(1) == 1).mean()), "pred_normal": float((pv.argmax(1) == 0).mean())}
     X, y, k = X[y < 3], y[y < 3], k[y < 3]
@@ -44,16 +65,17 @@ def report(m, X, y, k):
 
 
 if __name__ == "__main__":
+    get = model_io(sys.argv)
     data = {n: [make(n, s) for s in range(3)] for n in BEPS}
     cat = lambda L: tuple(np.concatenate(z) for z in zip(*L))
     res = {}
     for test in BEPS:
         Xtr, ytr, _ = cat([d for n in BEPS if n != test for d in data[n]]); Xte, yte, kte = cat(data[test])
-        res[test] = report(fit(Xtr, ytr), Xte, yte, kte); print(test, json.dumps(res[test], default=float, indent=0)[:900])
+        res[test] = report(get(f"loso_{test}", lambda: fit(Xtr, ytr)), Xte, yte, kte); print(test, json.dumps(res[test], default=float, indent=0)[:900])
     HOLD = {"pickup", "clip", "coercive"}   # generator types never seen in training
     for test in BEPS:
         Xtr, ytr, ktr = cat([d for n in BEPS if n != test for d in data[n]]); keep = ~np.isin(ktr, list(HOLD))
-        Xte, yte, kte = cat(data[test]); r = report(fit(Xtr[keep], ytr[keep]), Xte, yte, kte)
+        Xte, yte, kte = cat(data[test]); r = report(get(f"typeholdout_{test}", lambda: fit(Xtr[keep], ytr[keep])), Xte, yte, kte)
         res[test + "_typeholdout"] = r; print(test, "type-holdout", {kk: round(v, 2) for kk, v in r["recall"].items() if kk in HOLD}, "macroF1 %.3f" % r["macroF1"])
     json.dump(res, open("results/passive.json", "w"), indent=1, default=float)
     np.savez("results/passive_data.npz", **{f"{n}_{i}_{c}": a for n in BEPS for i, d in enumerate(data[n]) for c, a in zip("Xyk", d)})

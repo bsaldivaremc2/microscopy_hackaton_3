@@ -4,7 +4,6 @@
   det    : (full image, ones)                   -> defect heatmap      [baseline step 2, and the 100 % reference]
 Sampling fraction per crop is log-uniform in [0.005, 0.7] (plus 15 % full images for direct)."""
 import argparse, os, sys, time
-sys.path.append(os.path.dirname(os.path.abspath(__file__)) + "/../1.2_fill_the_gaps")
 import numpy as np, torch, torch.nn.functional as F
 import segmentation_models_pytorch as smp
 import common as C
@@ -51,7 +50,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=["direct", "recon", "det", "directpp", "detft"]); ap.add_argument("--steps", type=int, default=6000)
     a = ap.parse_args(); rng = np.random.default_rng(0); torch.manual_seed(0)
     data = [C.load(i) for i in C.SPLIT["train"]]; ims = [d[0] for d in data]; hms = [heat(d[1], d[0].shape) for d in data]
-    from model import push_pull_fill
+    from prefill import push_pull_fill
     m = net().cuda()
     if a.mode == "detft": m.load_state_dict(torch.load(f"{C.RUNS}/det.pt"))
     rec = None
