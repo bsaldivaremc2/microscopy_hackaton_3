@@ -1,34 +1,8 @@
 # Challenge 1.8: Python 3.12. Pinned to the versions used for the reported results.
-# PyTorch wheels with CUDA 12.8 (RTX 50xx); for CPU-only drop the next line.
---extra-index-url https://download.pytorch.org/whl/cu128
-ase==3.30.0
-cryptography==51.0.1
-gradio_client==2.7.2
-gymnasium==1.4.0
-h5py==3.16.0
-huggingface_hub==2.7.0
 lightgbm==4.7.0
-mapfost==4.3.1
 matplotlib==3.11.2
 numpy==2.5.5
-onnxruntime==1.32.0
-opencv-python==5.1.0.95
 pandas==2.3.3
-pillow==13.0.0
-plotly==7.2.0
 pyarrow==26.0.1
-pytest==9.2.0
-scikit-image==0.26.0
-scikit-learn==1.10.0
 scipy==1.18.1
-sem-fastgym==1.0.0
-stable_baselines3==2.9.2
 tifffile==2026.12.12
-torch==2.11.0
-
-# Organiser packages: clone them under work/repos/ first (see README "Data" / "Reproduce")
--e ./work/repos/michack3-trustworthy-atoms   # organiser starter (DL4EM/michack3-trustworthy-atoms)
-./work/repos/tem_sim/py   # temtwin, organiser simulator (github.com/cab-ucf/tem_sim); needs a Rust toolchain
-
-# Also imported from organiser code added to the path at run time (cloned under work/repos/, see README):
-#   IPython, abtem, astra, atomfab_gym, cupy, desktop, evaluate, evaluation, fastapi, ipywidgets, jax, jax_md, js, nbclient, nbformat, numpyro, openpyxl, plot_cv5_curves, plot_cv5_outcomes, precompute_interpolation_tables, putting_dune, pyodide, reliable_sem, sb3_contrib, scar, schema, sem_fastgym, simulator, stig, tblite, temview, temview_abtem, temview_connect, temview_kit, twinlitho_workflows, websockets

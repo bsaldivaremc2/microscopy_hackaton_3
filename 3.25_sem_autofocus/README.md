@@ -2,7 +2,7 @@
 
 We build a closed-loop autofocus and autostigmation (AFAS) controller for SEM-FASTGym. The controller first acquires a 6-image "star" of probes (±2 lattice steps on each of focus, stigmator X and stigmator Y). From these 7 images it computes sharpness and astigmatism features, and gradient-boosted classifiers predict where the optimum is. The controller jumps there in one move, then certifies the result with a short local search on a robust sharpness measure (structure-tensor λmin). We ran the official harness with 5-fold cross-validation on unseen specimens. The controller reaches **0.943 exact success in 19.7 steps on average, against 0.900 in 33.0 steps for the strongest classical baseline (greedy hill climbing on the same sharpness measure)**: +4.3 points of success with 40 % fewer steps. The gain grows under tight step budgets.
 
-**Video (under 2 min):** https://youtu.be/Y29uNcf0DEc · **Slides:** [PDF](../docs/3.25_sem_autofocus.pdf), [PPTX](../docs/3.25_sem_autofocus.pptx)
+**Video (under 2 min):** https://youtu.be/Y29uNcf0DEc · **Slides:** [PDF](../docs/3.25_sem_autofocus.pdf), [PPTX](../docs/3.25_sem_autofocus.pptx) · **Project summary (2 pages):** [PDF](../docs/summaries/3.25_sem_autofocus.pdf)
 
 ## Challenge
 
@@ -44,7 +44,7 @@ We build a closed-loop autofocus and autostigmation (AFAS) controller for SEM-FA
 | 4 | 0.859 / 32.7 | 0.931 / 19.0 |
 | **Mean** | **0.900 / 33.0** | **0.943 / 19.7** |
 
-The learned controller had no truncations and no left-area failures.
+The learned controller had almost no truncations (0.25 % of episodes, fold 1 only) and no left-area failures.
 
 Other baselines, official harness, fold 0:
 
@@ -106,15 +106,15 @@ Run all commands from this folder, with `sem_fastgym` installed (`pip install -e
 |---|---|---|
 | `work/data/3.25_sem_fastgym/sem_fastgym_v1/` | dataset (`vol_XX/`, from the repo's `scripts/download_dataset.py` or Zenodo) | `cache.py`, `feature_tables.py`, `aux_tables.py`, `controller.py`, `official.py`, `baselines_ref.py` |
 | `work/repos/SEM-FASTGym/` | cloned simulator repo (folds in `configs/folds_cv5.json`) | `offline.py`, `rl_ref.py` |
-| `work/data/3.25_sem_fastgym/cache/`, `work/runs/3.25/` | packed volumes and pair-CNN checkpoints (negative result only) | `cache.py`, `train_pair.py`, `controller.py` |
+| `work/data/3.25_sem_fastgym/cache/`, `work/runs/3.25/` | packed volumes, pair-CNN checkpoints (negative result only), saved jump models (`models/`) | `cache.py`, `train_pair.py`, `controller.py`, `learned.py`, `official.py` |
 
 | File | Role |
 |---|---|
 | `feature_tables.py` | 5 sharpness measures at every open-world cube point → `results/feat_tables.npz` |
 | `aux_tables.py` | 10 directional astigmatism features → `results/aux_tables.npz` |
 | `offline.py` | exact offline replica of the harness step accounting, classical policies |
-| `learned.py` | feature-star jump models (gradient boosting), policy, offline CV and step caps |
-| `official.py` | learned policy on live images through `evaluate_controller` |
+| `learned.py` | feature-star jump models (gradient boosting), policy, offline CV and step caps; `--save DIR` / `--load DIR` store or reuse the fitted models |
+| `official.py` | learned policy on live images through `evaluate_controller`; `--load DIR` uses saved models |
 | `baselines_ref.py` | stop-at-start, hill climb, coordinate line search on the official harness |
 | `cache.py`, `cache_ext.py`, `train_pair.py`, `controller.py` | image pair-CNN controller (negative result) |
 | `rl_ref.py` | organisers' pretrained RL agent wrapper (not completed) |
@@ -133,6 +133,28 @@ Requirements: Python 3.10+, `sem_fastgym` (and its dependencies), numpy, opencv-
 
 ## Model weights
 
-No trained weights are needed for the final method: the gradient-boosting models are retrained per fold from the feature tables in seconds when `learned.py` / `official.py` run.
+The gradient-boosting jump models behind the numbers above are stored in `work/runs/3.25/models/`. scikit-learn has no native export for `HistGradientBoostingClassifier`, so each model is saved as its plain tree arrays in a compressed `.npz` (no pickle); `learned.SavedGBM` reloads it and reproduces sklearn's `predict`.
 
-Optional, negative result only: pair CNN `work/runs/3.25/pair_resnet34_f0/net.pt` (86.4 MB). Download: <Google Drive link — TBD>
+| Path | Size | What it is |
+|---|---|---|
+| `star_5m/fold{0..4}.npz` | ~10 MB each | models of the reported controller (5 sharpness measures), trained on the training volumes of that CV fold; each file holds the stage-1 (±2 star) and stage-2 (±1 star) model for each axis (focus, stig X, stig Y) |
+| `star_5m/all.npz` | 11 MB | same, trained on all 40 volumes: for deployment only, not for CV scores |
+| `star_5m/config.json` | 6 KB | measures, feature order per stage, labels, hyperparameters, fold volumes, sklearn version |
+| `star_5m_aux/` | 61 MB | same set for the offline variant with the 10 directional astigmatism features |
+
+Save while fitting with `--save DIR` (`learned.py`); run inference without fitting with `--load DIR` (`learned.py`, `official.py`):
+
+```bash
+python learned.py lmin_s2,lmin_s1,lmin_s4,tenengrad,normvar --save work/runs/3.25/models/star_5m
+python learned.py lmin_s2,lmin_s1,lmin_s4,tenengrad,normvar aux 50,25,20,15,12 --save work/runs/3.25/models/star_5m_aux
+python learned.py lmin_s2,lmin_s1,lmin_s4,tenengrad,normvar --load work/runs/3.25/models/star_5m   # offline CV, no fitting
+python official.py --fold 0 --load work/runs/3.25/models/star_5m                                   # official harness, no fitting
+```
+
+Loaded models give exactly the offline results of freshly fitted ones; `official.py --load` reproduces the harness numbers above.
+
+Optional, negative result only: pair CNN `work/runs/3.25/pair_resnet34_f0/net.pt` (86.4 MB).
+
+Download (all of the above): [3.25.zip](https://drive.google.com/file/d/1vjdPazVQCpyGKKJ55JwhUIVpgLbWCpd0/view?usp=drive_link) (222 MB; a `README.md` inside describes every file). It also holds the precomputed `feat_tables.npz` and `aux_tables.npz` (`work/runs/3.25/tables/`), used when `results/` has no copy, so `learned.py` runs without the dataset.
+
+From this folder run `python download_weights.py`. It downloads the zip, checks the SHA-256 of every file and unpacks it into `work/runs/...`, where the scripts read the saved models and data. By hand: download the zip into this folder and run `unzip 3.25.zip`, or run `python download_weights.py`, which uses a local `3.25.zip` if one is present.

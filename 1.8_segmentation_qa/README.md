@@ -94,13 +94,13 @@ Requirements: Python 3.10+, numpy, scipy, pandas, pyarrow, scikit-learn, lightgb
 
 ## Model weights
 
-Saved to `work/runs/1.8/models/` by every `rank.py` run (LightGBM text format, no pickle; feature order is stored in each file):
+Saved to `work/runs/1.8/models/` (33 MB) by every `rank.py` run, in LightGBM text format (no pickle; each file stores its feature order). Loading them reproduces `results/rank_eval.json` and `results/ranking_fib.csv` exactly.
 
 | Files | Count | Size | What |
 |---|---|---|---|
-| `all_b<batch>_s<seed>.txt` | 21 | SIZE_ALL | Full-feature ranker, one per held-out batch (1–7) and seed (0–2); produces the "LightGBM ranker" and "Two-stage" rows |
-| `nocons_b<batch>_s<seed>.txt` | 21 | SIZE_NOCONS | Ranker without consensus features (Limitations, 88 %) |
-| `conly_b<batch>_s<seed>.txt` | 21 | SIZE_CONLY | Ranker with consensus features only |
+| `all_b<batch>_s<seed>.txt` | 21 | 11 MB | Full-feature ranker, one per held-out batch (1–7) and seed (0–2); produces the "LightGBM ranker" and "Two-stage" rows |
+| `nocons_b<batch>_s<seed>.txt` | 21 | 11 MB | Ranker without consensus features (Limitations, 88 %) |
+| `conly_b<batch>_s<seed>.txt` | 21 | 11 MB | Ranker with consensus features only |
 
 ```bash
 python rank.py --model-dir work/runs/1.8/models    # same results/rank_eval.json and ranking_fib.csv, no fitting
@@ -108,4 +108,6 @@ python rank.py --model-dir work/runs/1.8/models    # same results/rank_eval.json
 
 For new images (e.g. the organisers' held-back set), compute features with `features.py` and call `rank.score_new(F)`: it averages the 21 `all_*` models and applies the two-stage rule. The cryo-ET part has no fitted parameters: its scores and thresholds are fixed in `cryo.py`.
 
-Download: <Google Drive link — TBD>
+Download: [1.8.zip](https://drive.google.com/file/d/1VuVNHfpciVbyQe6ALpva4bA67RWUYKjN/view?usp=drive_link) (34 MB; a `README.md` inside describes every file).
+
+From this folder run `python download_weights.py`. It downloads the zip, checks the SHA-256 of every file and unpacks it into `work/runs/...`, where the scripts read the saved models. By hand: download the zip into this folder and run `unzip 1.8.zip`, or run `python download_weights.py`, which uses a local `1.8.zip` if one is present.

@@ -6,10 +6,10 @@ Accounting (same as SEMSimulator, open world margin 2, cap 50):
   (left_area); attempting an acquisition with steps >= cap ends it (truncated); stop -> success iff
   the current position is the optimum (0,0,0).
 """
-import json
+import json, os
 import numpy as np
 
-FEAT = "results/feat_tables.npz"
+FEAT = "results/feat_tables.npz" if os.path.exists("results/feat_tables.npz") else "work/runs/3.25/tables/feat_tables.npz"   # shipped in 3.25.zip
 FOLDS = "work/repos/SEM-FASTGym/configs/folds_cv5.json"
 MARGIN = 2
 

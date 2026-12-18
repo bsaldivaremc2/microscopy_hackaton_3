@@ -194,7 +194,7 @@ def use_measures(tables, measures, aux=False):
     if measures is None:
         return
     multi = [load(m) for m in measures]
-    A = np.load("results/aux_tables.npz") if aux else None
+    A = np.load("results/aux_tables.npz" if os.path.exists("results/aux_tables.npz") else "work/runs/3.25/tables/aux_tables.npz") if aux else None
     for v in tables:
         F = np.stack([mt[v][0] for mt in multi], -1)
         if aux:
