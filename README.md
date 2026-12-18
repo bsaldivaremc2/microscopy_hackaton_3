@@ -2,7 +2,7 @@
 
 Solutions to 23 challenges of the [Microscopy Hackathon 3](https://kaliningroup.github.io/mic_hackathon_3/) (ML for Microscopy, December 2026).
 Each challenge has its own folder with a README (challenge, data, approach, results vs baseline, limitations, how to reproduce) and its code.
-Data are not redistributed: each README links the organisers' sources. Trained weights that are too large for the repository are on Google Drive, one zip per challenge named by its number (e.g. `1.27.zip`, with a `README.md` inside describing every file). The folder README links it, and `python download_weights.py` in that folder downloads it, checks the checksums and unpacks it into `work/runs/...`, where the scripts read it.
+Data are not redistributed: each README links the organisers' sources. Trained weights and fitted models are on Google Drive, one zip per challenge named by its number (e.g. `1.27.zip`, with a `README.md` inside describing every file). Where needed, the zip also holds the precomputed inputs inference reads. The folder README links it, and `python download_weights.py` in that folder downloads it, checks the checksums and unpacks it into `work/runs/...`, where the scripts read it. Fitted models (gradient boosting, calibrations, codebooks) are stored as LightGBM text, JSON or plain-array `.npz` files, never pickle. A `--model-dir`/`--load` flag on the scripts reuses them instead of refitting, and reproduces the reported numbers. 1.19 uses the organisers' published models and 1.24 has no learned model, so neither has a zip.
 
 ## Summary
 
@@ -36,7 +36,7 @@ The exact splits, scorers and caveats for every number are in the folder READMEs
 
 ## Docs
 
-Slide decks for every challenge, as PDF and PPTX (with speaker notes), are in [`docs/`](docs/README.md).
+In [`docs/`](docs/README.md), for every challenge: slide decks as PDF and PPTX with speaker notes, a 2-page project summary ([`docs/summaries/`](docs/summaries)), and the video scripts and slides. The videos are linked in the table above.
 
 ## Conventions
 
