@@ -34,7 +34,7 @@ def models(argv=()):
     if "--load" in argv:
         d = argv[argv.index("--load") + 1]; tau = json.load(open(f"{d}/tau.json"))
         return {t: (model(name(t), None), tau[t]) for t in BEPS + ["artificial_defect_cAFM"]}
-    z = np.load("results/passive_data.npz"); M = {}
+    z = np.load((p if os.path.exists(p := "results/passive_data.npz") else "work/runs/3.14/data/passive_data.npz")); M = {}
     get = lambda n: [(z[f"{n}_{i}_X"], z[f"{n}_{i}_y"]) for i in range(3)]
     cat = lambda L: (np.concatenate([a for a, _ in L]), np.concatenate([b for _, b in L]))
     for test in BEPS + ["artificial_defect_cAFM"]:

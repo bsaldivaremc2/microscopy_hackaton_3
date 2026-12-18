@@ -4,7 +4,7 @@ An autonomous scan meets outliers. Some are new physics and some are measurement
 - **Single spectra:** novelty vs artifact AUC is 0.969–0.995 on held-out samples.
 - **Active loop:** follow-ups chosen by the classifier waste 61–67 % fewer measurements than chasing every outlier on two of the three BEPS samples. Artifact-triggered follow-ups drop from 4–14 to 0–0.2, and as many novel regions are found.
 
-**Video (under 2 min):** https://youtu.be/zmd42MrnDjU · **Slides:** [PDF](../docs/3.14_novelty_vs_qc.pdf), [PPTX](../docs/3.14_novelty_vs_qc.pptx)
+**Video (under 2 min):** https://youtu.be/zmd42MrnDjU · **Slides:** [PDF](../docs/3.14_novelty_vs_qc.pdf), [PPTX](../docs/3.14_novelty_vs_qc.pptx) · **Project summary (2 pages):** [PDF](../docs/summaries/3.14_novelty_vs_qc.pdf)
 
 ## Challenge
 
@@ -129,11 +129,11 @@ Other figures:
 |---|---|
 | `bench.py` | `Scope`: a `mexpsimu` scope with injected novelty/artifacts and hidden ground truth |
 | `features.py` | reference built from the spectra measured so far, and the 15 features |
-| `passive.py` | single-spectrum triage, leave-one-sample-out and type-holdout → `results/passive.json`, `results/passive_data.npz` |
-| `active.py` | active loop with all policies, 20 seeds → `results/active.json` (needs `passive_data.npz`) |
+| `passive.py` | single-spectrum triage, leave-one-sample-out and type-holdout → `results/passive.json`, `results/passive_data.npz`; `--save DIR` / `--load DIR` store or reuse the fitted models |
+| `active.py` | active loop with all policies, 20 seeds → `results/active.json` (reads `results/passive_data.npz`, else the copy from the weights zip) |
 | `figures.py` | `results/active.png` |
 
-The code uses no `work/` paths, because the data ship inside the `mexpsimu` package.
+The code uses no `work/` paths, because the data ship inside the `mexpsimu` package; only the optional saved models live under `work/runs/3.14/models/`.
 
 ```bash
 pip install mexpsimu==0.1.1 lightgbm scikit-learn scipy numpy matplotlib
@@ -144,4 +144,28 @@ python figures.py
 
 ## Model weights
 
-No trained weights are needed. The LightGBM classifiers are trained on the fly by `passive.py` and `active.py`.
+The classifiers that produced the numbers above are stored as LightGBM text models (`booster.save_model`, no pickle) in `work/runs/3.14/models/` (~1.5 MB each, 11 MB in total):
+
+| File | What it is |
+|---|---|
+| `loso_PTO_BEPS_1d3um.txt`, `loso_PTO_BEPS_1d7um.txt`, `loso_PTO_BEPS_3um.txt` | leave-one-sample-out classifier for that test sample, trained on the other two BEPS samples (single-spectrum table and active loop) |
+| `typeholdout_PTO_BEPS_*.txt` (3) | same, trained without the `clip`, `pickup` and `coercive` generator types (type-holdout run) |
+| `all_beps.txt` | trained on all three BEPS samples: used for the cAFM active loop, and the model to deploy on a new sample |
+| `tau.json` | novelty threshold τ per test sample (2 % false alarms, inner leave-one-sample-out) |
+
+Input: the 15 features of `features.py`, in the order of `features.NAMES`. Output: probabilities for classes 0 normal, 1 novelty, 2 artifact.
+
+Save while fitting with `--save DIR`; run inference without fitting with `--load DIR`:
+
+```bash
+python passive.py --save work/runs/3.14/models    # refit (default) and store the models
+python active.py  --save work/runs/3.14/models
+python passive.py --load work/runs/3.14/models    # no fitting; features from results/ or the weights zip
+python active.py  --load work/runs/3.14/models
+```
+
+Loaded models reproduce `results/passive.json` and `results/active.json` exactly.
+
+Download: [3.14.zip](https://drive.google.com/file/d/14YIg8HBSIuH_ot1ncGDszRCoesr1NE4p/view?usp=drive_link) (12 MB; a `README.md` inside describes every file). It also holds the features of the reported run (`work/runs/3.14/data/passive_data.npz`), used when `results/` has no copy.
+
+From this folder run `python download_weights.py`. It downloads the zip, checks the SHA-256 of every file and unpacks it into `work/runs/...`, where the scripts read the saved models and data. By hand: download the zip into this folder and run `unzip 3.14.zip`, or run `python download_weights.py`, which uses a local `3.14.zip` if one is present.

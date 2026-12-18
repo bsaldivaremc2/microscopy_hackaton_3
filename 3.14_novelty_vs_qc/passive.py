@@ -2,7 +2,8 @@
 Also a type-holdout run (some generator types never seen in training) and the cAFM real defect.
 
     python passive.py [--save DIR]   # fit (default); --save also writes every fitted model to DIR
-    python passive.py --load DIR     # no fitting: use the models saved in DIR (LightGBM text files)"""
+    python passive.py --load DIR     # no fitting: use the models saved in DIR (LightGBM text files);
+                                     # features from results/passive_data.npz if present, else regenerated"""
 import os, sys, json, numpy as np, lightgbm as lgb
 from sklearn.metrics import roc_auc_score, f1_score
 import bench as B
@@ -66,7 +67,10 @@ def report(m, X, y, k):
 
 if __name__ == "__main__":
     get = model_io(sys.argv)
-    data = {n: [make(n, s) for s in range(3)] for n in BEPS}
+    if "--load" in sys.argv and (os.path.exists("results/passive_data.npz") or os.path.exists("work/runs/3.14/data/passive_data.npz")):   # features of the saved run: skip the simulator
+        z = np.load((p if os.path.exists(p := "results/passive_data.npz") else "work/runs/3.14/data/passive_data.npz")); data = {n: [tuple(z[f"{n}_{i}_{c}"] for c in "Xyk") for i in range(3)] for n in BEPS}
+    else:
+        data = {n: [make(n, s) for s in range(3)] for n in BEPS}
     cat = lambda L: tuple(np.concatenate(z) for z in zip(*L))
     res = {}
     for test in BEPS:
