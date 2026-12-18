@@ -2,7 +2,7 @@
 
 Atom-column finders must be accurate and must say when not to trust them. We replace the starter's Gaussian smoothing by a U-Net column heatmap fed through the **same fixed finder**, and replace the starter's image confidence by a gradient-boosting model of image F1 trained only on validation scenes. On the held-out noise-ladder test (4848 images, official scorer), **F1 rises from 0.956 to 0.993 and the matched position error falls from 0.461 to 0.251 px vs the starter's Gaussian baseline; the failure rate among the 25 % most-trusted images falls from 6.9 % to 0 %**. On the 10 experimental images (never used for training or tuning) F1 rises from 0.927 to 0.964 and error from 0.261 to 0.169 px.
 
-**Video (under 2 min):** https://youtu.be/6ncYBEiUCtE · **Slides:** [PDF](../docs/1.18_trust_the_atoms.pdf), [PPTX](../docs/1.18_trust_the_atoms.pptx)
+**Video (under 2 min):** https://youtu.be/6ncYBEiUCtE · **Slides:** [PDF](../docs/1.18_trust_the_atoms.pdf), [PPTX](../docs/1.18_trust_the_atoms.pptx) · **Project summary (2 pages):** [PDF](../docs/summaries/1.18_trust_the_atoms.pdf)
 
 ## Challenge
 

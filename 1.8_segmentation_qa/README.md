@@ -2,7 +2,7 @@
 
 Given several candidate segmentations of the same image or tomogram, we rank them without ground truth. On the 2D FIB-SEM set, a two-stage ranker puts the proofread segmentation first in 89 % of images (random 24 %), recovers the whole quality order in 73 % (random 4 %) and finds the worst candidate in 93 %. On cryo-ET vesicles, consensus Dice ranks the 8 predictions with Spearman 0.82 against the ground-truth Dice (random 0.00). A per-pixel disagreement map shows where to look, and image-level disagreement orders the review queue.
 
-**Video (under 2 min):** https://youtu.be/qFokcvvmbuI · **Slides:** [PDF](../docs/1.8_segmentation_qa.pdf), [PPTX](../docs/1.8_segmentation_qa.pptx)
+**Video (under 2 min):** https://youtu.be/qFokcvvmbuI · **Slides:** [PDF](../docs/1.8_segmentation_qa.pdf), [PPTX](../docs/1.8_segmentation_qa.pptx) · **Project summary (2 pages):** [PDF](../docs/summaries/1.8_segmentation_qa.pdf)
 
 ## Challenge
 
